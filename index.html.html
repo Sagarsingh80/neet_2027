@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEET 2027 OS" />
+  <title>NEET 2027 Bio-Study OS — Study Portal, Syllabus &amp; Noise REP Edition</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.6); }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+    }
+    .ring-circle {
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-20 lg:pb-0">
+
+  <!-- ========================================================= -->
+  <!-- PERSISTENT ACTIVE LECTURE TRACKER BAR (FLOATING)          -->
+  <!-- ========================================================= -->
+  <div id="activeLectureBar" class="hidden fixed top-0 left-0 right-0 z-50 bg-indigo-600 text-white shadow-lg border-b border-indigo-500">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span id="activeLecPlatform" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/20 shrink-0">PW Live</span>
+        <span id="activeLecTitle" class="text-xs sm:text-sm font-bold truncate max-w-[180px] sm:max-w-xs">Lecture Title</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="activeLecTimer" class="font-mono text-sm sm:text-base font-extrabold bg-indigo-900/50 px-2.5 py-1 rounded-lg tabular-nums">00:00:00</span>
+        <button id="activeLecPauseBtn" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">⏸ Pause</button>
+        <button id="activeLecFinishBtn" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-sm transition">✅ Finish &amp; Log</button>
+        <button id="activeLecCancelBtn" class="p-1 rounded-lg hover:bg-white/15 text-xs" title="Discard Tracking">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LAYOUT WRAPPER: DESKTOP SIDEBAR + MAIN CONTENT            -->
+  <!-- ========================================================= -->
+  <div class="flex min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-extrabold text-base shadow-md">
+          N27
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm text-slate-900 dark:text-white truncate">NEET 2027 OS</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Study Portal &amp; Bio-Tracker</div>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Sidebar Navigation">
+        <button data-tab="today" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition bg-indigo-600 text-white shadow-sm">
+          <span>🏠</span><span>Today &amp; Routine</span>
+        </button>
+        <button data-tab="portal" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>🎬</span><span>Study Portal</span>
+          <span class="ml-auto px-1.5 py-0.5 text-[10px] font-bold rounded bg-cyan-500/20 text-cyan-600 dark:text-cyan-300">NEW</span>
+        </button>
+        <button data-tab="study" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>📚</span><span>Study &amp; Efficiency</span>
+        </button>
+        <button data-tab="syllabus" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>📖</span><span>NMC Syllabus (50)</span>
+        </button>
+        <button data-tab="revisions" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>🧠</span><span>Revisions &amp; Topics</span>
+        </button>
+        <button data-tab="health" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>⌚</span><span>Noise REP &amp; Gut</span>
+        </button>
+        <button data-tab="screentime" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>📱</span><span>Screen Time Detox</span>
+        </button>
+        <button data-tab="supplements" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>💊</span><span>Supplements</span>
+        </button>
+        <button data-tab="ai" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>🤖</span><span>Bio-Study AI Coach</span>
+        </button>
+        <button data-tab="insights" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>📊</span><span>Insights &amp; Charts</span>
+        </button>
+        <button data-tab="vault" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>⚙️</span><span>Sync &amp; Privacy Vault</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Sync Status & Theme -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="syncDotDesktop" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="syncTextDesktop" class="font-semibold text-slate-700 dark:text-slate-300">Local Mode</span>
+          </div>
+          <button onclick="switchTab('vault')" class="text-indigo-500 hover:underline font-bold">Setup</button>
+        </div>
+        <button id="themeToggleDesktop" class="w-full py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2">
+          <span class="theme-icon">☀️</span><span>Toggle Light / Dark</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="lg:hidden w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-extrabold text-xs">N27</div>
+            <h1 id="pageTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Today &amp; Smart Routine</h1>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- NEET Countdown Pill -->
+            <button id="editTargetDateBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 hover:border-indigo-400 transition">
+              <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 hidden sm:inline">NEET 2027:</span>
+              <span id="countdownDays" class="text-xs sm:text-sm font-extrabold text-indigo-700 dark:text-indigo-200">--d Left</span>
+            </button>
+
+            <!-- Mobile Theme Toggle -->
+            <button id="themeToggleMobile" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">
+              <span class="theme-icon">☀️</span>
+            </button>
+
+            <!-- Mobile More Menu / Vault Shortcut -->
+            <button onclick="switchTab('vault')" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm" title="Sync & Privacy Vault">
+              ⚙️
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Secondary Quick-Scroll Nav Strip -->
+        <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 text-xs">
+          <button data-tab="syllabus" class="mob-chip whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">📖 Syllabus</button>
+          <button data-tab="revisions" class="mob-chip whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">🧠 Revisions</button>
+          <button data-tab="screentime" class="mob-chip whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">📱 Screen Time</button>
+          <button data-tab="supplements" class="mob-chip whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">💊 Supplements</button>
+          <button data-tab="insights" class="mob-chip whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">📊 Insights</button>
+        </div>
+      </header>
+
+      <!-- Page Panels Container -->
+      <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: TODAY & SMART ROUTINE DASHBOARD                    -->
+        <!-- ========================================================= -->
+        <section id="tab-today" class="tab-panel space-y-5">
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Studied Today</div>
+              <div id="kpiStudyToday" class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">0m</div>
+              <div id="kpiEffToday" class="text-[11px] font-semibold text-indigo-500 mt-0.5">Avg Eff: --%</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-rose-400 transition" onclick="switchTab('revisions')">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Urgent Revisions</div>
+              <div id="kpiDueRevisions" class="mt-1 text-2xl font-extrabold text-rose-500">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Due / Overdue</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-emerald-400 transition" onclick="switchTab('syllabus')">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">NMC Syllabus</div>
+              <div id="kpiSyllabusPct" class="mt-1 text-2xl font-extrabold text-emerald-500">0%</div>
+              <div id="kpiSyllabusCount" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 / 50 units</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-cyan-400 transition" onclick="switchTab('health')">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Noise REP Ready</div>
+              <div id="kpiNoiseReadiness" class="mt-1 text-2xl font-extrabold text-cyan-500">--%</div>
+              <div id="kpiNoiseSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Log band scores</div>
+            </div>
+            <div class="col-span-2 lg:col-span-1 glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Focus Quality</div>
+              <div id="kpiFocusQuality" class="mt-1 text-2xl font-extrabold text-amber-500">--%</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Weighted by mins</div>
+            </div>
+          </div>
+
+          <!-- Quick-Launch Study Portal Card on Dashboard -->
+          <div class="glass-card rounded-2xl border border-indigo-200 dark:border-indigo-900/60 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  🎬 Quick-Launch Study Portal &amp; Pinned Lectures
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Jump straight into Physics Wallah, YouTube, or your saved lectures with auto-tracking.</p>
+              </div>
+              <button onclick="switchTab('portal')" class="self-start sm:self-center px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                Open Full Portal →
+              </button>
+            </div>
+            <div id="dashboardQuickLectures" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Urgent Revisions Alert Banner -->
+          <div id="dashboardUrgentBanner" class="hidden rounded-2xl border border-rose-300 dark:border-rose-900/70 bg-rose-50/80 dark:bg-rose-950/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-rose-700 dark:text-rose-300">⚠️ Ebbinghaus Memory Alert: Revisions Due Today</div>
+              <p id="dashboardUrgentText" class="text-xs text-rose-600 dark:text-rose-400 mt-0.5"></p>
+            </div>
+            <button onclick="switchTab('revisions')" class="shrink-0 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+              Revise Now
+            </button>
+          </div>
+
+          <!-- Two Column: Behavior-Driven Smart Routine + AI Daily Briefing -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Specialized Routine Engine -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🧭 Behavior-Driven Smart Routine</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Adapts to your Noise REP scores, meals, gut &amp; due revisions</p>
+                </div>
+                <button onclick="renderAll()" class="text-xs font-bold text-indigo-500 hover:underline">↻ Refresh</button>
+              </div>
+              <div id="smartRoutineList" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Bio-Study AI Daily Briefing -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🤖 Bio-Study AI Daily Briefing</h2>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Live Telemetry</span>
+                </div>
+                <div id="aiBriefingBox" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100/80 dark:bg-slate-900/80 rounded-xl p-4 border border-slate-200 dark:border-slate-800 min-h-[120px]">
+                  Click "Generate AI Briefing" to get a tailored NEET 2027 plan based on your Noise REP sleep/recovery, screen time, and pending PW lectures.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="generateBriefingBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                  ✨ Generate AI Briefing
+                </button>
+                <button onclick="switchTab('ai')" class="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+                  Open AI Coach
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: STUDY PORTAL & LECTURE LAUNCHER (NEW FEATURE)      -->
+        <!-- ========================================================= -->
+        <section id="tab-portal" class="tab-panel hidden space-y-5">
+
+          <!-- Quick-Launch Study Apps & Websites Dock -->
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🚀 Quick-Launch Study Apps &amp; Websites</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Opens directly in a new tab or your native mobile app (PW, YouTube, Drive)</p>
+              </div>
+              <button id="openAddShortcutBtn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                + Add Shortcut
+              </button>
+            </div>
+            <div id="studyDockGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Embedded YouTube Theater Player (Shown when a YouTube link is launched inside app) -->
+          <div id="ytTheaterContainer" class="hidden glass-card rounded-2xl border border-rose-300 dark:border-rose-900/70 p-4 sm:p-5 shadow-md space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-600 text-white">▶ YouTube Theater</span>
+                <h3 id="ytTheaterTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Video Title</h3>
+              </div>
+              <button id="closeYtTheaterBtn" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">✕ Close Player</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2 aspect-video bg-black rounded-xl overflow-hidden border border-slate-700">
+                <iframe id="ytIframe" class="w-full h-full" src="" title="YouTube Study Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="flex flex-col justify-between bg-slate-100 dark:bg-slate-900/90 rounded-xl p-4 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 mb-2">Quick Lecture Notes</h4>
+                  <textarea id="ytQuickNotes" rows="7" placeholder="Jot down formulas, NCERT page refs, or timestamps (e.g., 14:20 Gauss Law trick)..." class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <button id="ytSaveNotesFinishBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                  ✅ Finish &amp; Log Lecture to Study Tracker
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Column: Add Study Link Form + Lecture Queue -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+            <!-- Smart Lecture & Video Link Saver -->
+            <div class="lg:col-span-1 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm h-fit">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">➕ Add Study / Lecture Link</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Paste any PW Live, YouTube, Drive PDF, or web link.</p>
+
+              <form id="addLectureForm" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Paste URL *</label>
+                  <input type="url" id="lecUrl" required placeholder="https://www.pw.live/watch/... or YouTube URL" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <div id="lecPlatformPreview" class="mt-1.5 text-[11px] font-semibold text-indigo-500">Auto-detects: PW Live, YouTube, Drive, NCERT, Web</div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Lecture / Resource Title *</label>
+                  <input type="text" id="lecTitle" required placeholder="e.g., Electrostatics Lec 04 - Gauss Law" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Subject</label>
+                    <select id="lecSubject" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none">
+                      <option value="Physics">Physics</option>
+                      <option value="Chemistry">Chemistry</option>
+                      <option value="Biology">Biology</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target (mins)</label>
+                    <input type="number" id="lecDuration" min="5" max="300" value="60" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Status</label>
+                    <select id="lecStatus" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none">
+                      <option value="To Watch">To Watch</option>
+                      <option value="Watching">Watching</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Needs Revision">Needs Revision</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Syllabus Unit (Opt)</label>
+                    <select id="lecUnit" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none">
+                      <option value="">-- None --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Quick Notes</label>
+                  <input type="text" id="lecNotes" placeholder="e.g., Focus on PYQs at end" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none" />
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                  💾 Save to Lecture Queue
+                </button>
+              </form>
+            </div>
+
+            <!-- Lecture Queue List -->
+            <div class="lg:col-span-2 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-extrabold text-slate-900 dark:text-white">📺 Saved Lectures &amp; Study Queue</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">PW Live videos open with Auto-Track or Split Pop-Out; YouTube can play inside the app.</p>
+                </div>
+                <select id="lecFilterStatus" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none">
+                  <option value="ALL">All Statuses</option>
+                  <option value="To Watch">To Watch</option>
+                  <option value="Watching">Watching</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Needs Revision">Needs Revision</option>
+                </select>
+              </div>
+
+              <div id="lectureQueueList" class="space-y-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: STUDY & EFFICIENCY TRACKER                         -->
+        <!-- ========================================================= -->
+        <section id="tab-study" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+            <!-- Built-in Pomodoro / Stopwatch Timer -->
+            <div class="lg:col-span-1 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4 h-fit">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">⏱️ Focus Timer</h2>
+                <span id="timerStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Ready</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                <button data-tmode="stopwatch" class="tmode-btn py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">Stopwatch</button>
+                <button data-tmode="pomo25" class="tmode-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400">25/5 Pomo</button>
+                <button data-tmode="pomo50" class="tmode-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400">50/10 Deep</button>
+              </div>
+
+              <div class="text-center py-6 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                <div id="timerDisplay" class="text-4xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">00:00:00</div>
+                <div id="timerSubtext" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Counts up as you study</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="timerStartPauseBtn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">▶ Start</button>
+                <button id="timerResetBtn" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">↺ Reset</button>
+              </div>
+              <button id="timerFillBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                ✓ Stop &amp; Fill Actual Mins
+              </button>
+            </div>
+
+            <!-- Study & Aimed-vs-Actual Efficiency Logger -->
+            <div class="lg:col-span-2 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-4">📝 Log Study Session &amp; Efficiency</h2>
+              <form id="studyForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Subject *</label>
+                    <select id="studySubject" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none">
+                      <option value="Physics">Physics</option>
+                      <option value="Chemistry">Chemistry</option>
+                      <option value="Biology">Biology</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Topic / Chapter *</label>
+                    <input type="text" id="studyTopic" required placeholder="e.g., Electrostatics, Human Reproduction" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+
+                <!-- Aimed vs Actual Efficiency -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Aimed Mins *</label>
+                    <input type="number" id="studyAimed" min="5" max="600" value="60" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Actual Completed Mins *</label>
+                    <input type="number" id="studyActual" min="5" max="600" value="50" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Efficiency: <span id="studyEffVal" class="text-indigo-500 font-extrabold">83%</span></label>
+                    <input type="range" id="studyEffSlider" min="10" max="100" value="83" class="w-full mt-2 accent-indigo-600" />
+                  </div>
+                </div>
+
+                <!-- Mental Focus Cards -->
+                <div>
+                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Mental Focus State</label>
+                  <div id="focusCardsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+                  <input type="hidden" id="studyFocus" value="100% Deep Focus" />
+                </div>
+
+                <!-- External / Internal Factor Chips -->
+                <div>
+                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Factors Affecting Session</label>
+                  <div id="studyFactorsGrid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Attached Lecture URL (Optional)</label>
+                    <input type="url" id="studyLecUrl" placeholder="https://www.pw.live/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Date</label>
+                    <input type="date" id="studyDate" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition">
+                  💾 Save Study Session &amp; Schedule Spaced Revision
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Recent Study Log Table -->
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Study Sessions</h3>
+              <span id="studyCountBadge" class="text-xs font-semibold text-slate-500">0 logged</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400">
+                  <tr>
+                    <th class="p-3">Date</th>
+                    <th class="p-3">Subject &amp; Topic</th>
+                    <th class="p-3">Time</th>
+                    <th class="p-3">Efficiency</th>
+                    <th class="p-3">Focus</th>
+                    <th class="p-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="studyHistoryBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: OFFICIAL NMC NEET 2027 SYLLABUS (50 UNITS)         -->
+        <!-- ========================================================= -->
+        <section id="tab-syllabus" class="tab-panel hidden space-y-5">
+          <!-- Overall & Subject Progress Bars -->
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">📖 Official NMC NEET UG Syllabus (50 Units)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Click any unit's status pill to cycle: Not Started → In Progress → Completed → Revised</p>
+              </div>
+              <div id="sylOverallBadge" class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-sm font-extrabold">0% Done</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-blue-500">Physics (20 Units)</span><span id="sylPhyPct">0%</span></div>
+                <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="sylPhyBar" class="h-full bg-blue-500 rounded-full transition-all" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-purple-500">Chemistry (20 Units)</span><span id="sylChemPct">0%</span></div>
+                <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="sylChemBar" class="h-full bg-purple-500 rounded-full transition-all" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-emerald-500">Biology (10 Units)</span><span id="sylBioPct">0%</span></div>
+                <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="sylBioBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter & Search -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-syl="ALL" class="syl-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">All (50)</button>
+            <button data-syl="Physics" class="syl-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Physics (20)</button>
+            <button data-syl="Chemistry" class="syl-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chemistry (20)</button>
+            <button data-syl="Biology" class="syl-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Biology (10)</button>
+            <input type="text" id="sylSearch" placeholder="Search NMC unit..." class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs outline-none" />
+          </div>
+
+          <div id="syllabusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: SPACED REPETITION REVISIONS & MASTER TOPICS        -->
+        <!-- ========================================================= -->
+        <section id="tab-revisions" class="tab-panel hidden space-y-5">
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🧠 Ebbinghaus Spaced Repetition &amp; Master Topics</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Intervals: Day 1 → Day 3 → Day 7 → Day 15 → Day 30. Sleepy/Low-Efficiency sessions trigger Low Encoding Protection.</p>
+              </div>
+              <input type="text" id="revSearch" placeholder="Filter topics..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+            </div>
+            <div id="revisionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 6: NOISE REP BAND HEALTH, MEALS & GUT TRACKER         -->
+        <!-- ========================================================= -->
+        <section id="tab-health" class="tab-panel hidden space-y-5">
+
+          <!-- Noise REP Band Triple-Ring Dashboard -->
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">⌚ Noise REP Band — Readiness Dashboard</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Track Sleep, Recovery, Effort &amp; biometrics or auto-fill from a NoiseFit screenshot</p>
+              </div>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition">
+                📸 Upload NoiseFit Screenshot (AI Auto-Fill)
+                <input type="file" id="noisefitImgInput" accept="image/*" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Triple Animated SVG Rings -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                <div class="relative w-24 h-24">
+                  <svg class="w-full h-full" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" fill="none" class="text-slate-200 dark:text-slate-800" />
+                    <circle id="ringSleep" cx="50" cy="50" r="42" stroke="#6366f1" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" class="ring-circle" />
+                  </svg>
+                  <div id="ringSleepVal" class="absolute inset-0 flex items-center justify-center text-lg font-extrabold text-indigo-500">--</div>
+                </div>
+                <div class="text-xs font-bold mt-1.5">Sleep Score</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                <div class="relative w-24 h-24">
+                  <svg class="w-full h-full" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" fill="none" class="text-slate-200 dark:text-slate-800" />
+                    <circle id="ringRecovery" cx="50" cy="50" r="42" stroke="#10b981" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" class="ring-circle" />
+                  </svg>
+                  <div id="ringRecoveryVal" class="absolute inset-0 flex items-center justify-center text-lg font-extrabold text-emerald-500">--%</div>
+                </div>
+                <div class="text-xs font-bold mt-1.5">Recovery</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                <div class="relative w-24 h-24">
+                  <svg class="w-full h-full" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" fill="none" class="text-slate-200 dark:text-slate-800" />
+                    <circle id="ringEffort" cx="50" cy="50" r="42" stroke="#f59e0b" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" class="ring-circle" />
+                  </svg>
+                  <div id="ringEffortVal" class="absolute inset-0 flex items-center justify-center text-lg font-extrabold text-amber-500">--</div>
+                </div>
+                <div class="text-xs font-bold mt-1.5">Effort Score</div>
+              </div>
+            </div>
+
+            <!-- Noise REP Form -->
+            <form id="noiseForm" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Sleep Score (0-100)</label><input type="number" id="nSleep" min="0" max="100" value="78" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Recovery % (0-100)</label><input type="number" id="nRecovery" min="0" max="100" value="74" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Effort Score (0-100)</label><input type="number" id="nEffort" min="0" max="100" value="62" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Sleep Hours</label><input type="number" step="0.1" id="nHours" value="7.2" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">HRV (ms)</label><input type="number" id="nHrv" value="58" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">RHR (bpm)</label><input type="number" id="nRhr" value="62" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">SpO₂ (%)</label><input type="number" id="nSpo2" value="98" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Wake Time</label><input type="time" id="nWake" value="06:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div class="col-span-2 sm:col-span-4 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">💾 Save Today's Noise REP Log</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Meals, Hydration & Gut / Constipation -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Meals & Water -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🍽️ Meals &amp; Hydration</h3>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-cyan-500">💧 <span id="waterCount">0</span> / 10 glasses</span>
+                  <button id="addWaterBtn" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-xs font-bold">+1</button>
+                </div>
+              </div>
+              <form id="mealForm" class="grid grid-cols-2 gap-2">
+                <select id="mealType" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                  <option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option>
+                </select>
+                <select id="mealHeaviness" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                  <option value="Light">Light Portion</option><option value="Moderate">Moderate</option><option value="Heavy">Heavy (Slump Risk)</option>
+                </select>
+                <input type="text" id="mealFood" required placeholder="What did you eat? (e.g., Dal, rice, curd)" class="col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+                <button type="submit" class="col-span-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Log Meal</button>
+              </form>
+              <div id="mealsList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+            </div>
+
+            <!-- Constipation & Gut Regularity -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🩺 Constipation &amp; Gut Regularity</h3>
+              <div id="gutStrip" class="grid grid-cols-7 gap-1.5 text-center"></div>
+              <form id="gutForm" class="space-y-2.5">
+                <select id="gutStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                  <option value="Normal">Normal / Comfortable</option>
+                  <option value="Mild Constipation">Mild Constipation</option>
+                  <option value="Severe Constipation">Severe Constipation</option>
+                  <option value="Bloated / Acidity">Bloated / Acidity</option>
+                </select>
+                <input type="text" id="gutNotes" placeholder="Notes (e.g., low fiber yesterday, felt sluggish)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+                <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">💾 Log Today's Gut Status</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 7: MOBILE SCREEN TIME & FOCUS DETOX                   -->
+        <!-- ========================================================= -->
+        <section id="tab-screentime" class="tab-panel hidden space-y-5">
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">📱 Mobile Screen Time &amp; Focus Detox</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Separate Study Apps (PW/YouTube Lectures) from Distraction Apps (Reels/Shorts/Social)</p>
+              </div>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                📸 Upload Screen Time Screenshot (AI Auto-Fill)
+                <input type="file" id="screenImgInput" accept="image/*" class="hidden" />
+              </label>
+            </div>
+
+            <form id="screenForm" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Total Mins</label><input type="number" id="stTotal" value="240" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Study Mins</label><input type="number" id="stStudy" value="150" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Distraction Mins</label><input type="number" id="stDistract" value="90" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Pickups</label><input type="number" id="stPickups" value="48" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] font-semibold text-slate-500 mb-1">Top Distractor</label><input type="text" id="stTopApp" value="Instagram" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" /></div>
+              <div class="col-span-2 sm:col-span-5 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">💾 Log Today's Screen Time</button>
+              </div>
+            </form>
+
+            <div id="screenGaugeBox" class="p-4 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 8: SUPPLEMENTS & TIMING ADVISOR                       -->
+        <!-- ========================================================= -->
+        <section id="tab-supplements" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Interactive Checker -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">💊 "Should I Take This Now?" Advisor</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Checks sleep-cycle disruption, study alertness &amp; recent constipation logs.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="suppName" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                  <option value="Caffeine / Coffee">Caffeine / Coffee</option>
+                  <option value="Vitamin B-Complex">Vitamin B-Complex</option>
+                  <option value="Vitamin D3">Vitamin D3</option>
+                  <option value="Iron Supplement">Iron Supplement</option>
+                  <option value="Magnesium Glycinate">Magnesium Glycinate</option>
+                  <option value="Omega-3 Fish Oil">Omega-3 Fish Oil</option>
+                  <option value="Ashwagandha">Ashwagandha</option>
+                </select>
+                <input type="time" id="suppTime" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+              </div>
+              <div class="flex gap-2">
+                <button id="checkSuppBtn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🔍 Check Safety &amp; Timing</button>
+                <button id="logSuppBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Log Taken</button>
+              </div>
+              <div id="suppVerdictBox" class="hidden p-4 rounded-xl text-xs leading-relaxed border"></div>
+            </div>
+
+            <!-- Supplement Log -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Supplement Log</h3>
+              <div id="suppLogList" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 9: BIO-STUDY AI COACH (LIVE WEB SEARCH GROUNDING)     -->
+        <!-- ========================================================= -->
+        <section id="tab-ai" class="tab-panel hidden space-y-4">
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🤖 Bio-Study AI Coach</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Reads your Noise REP scores, PW queue, syllabus, screen time &amp; optional Live Web Search.</p>
+              </div>
+              <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">
+                <input type="checkbox" id="aiWebSearchToggle" checked class="accent-indigo-600" />
+                <span>🌐 Live Google Web Search</span>
+              </label>
+            </div>
+
+            <!-- 6 One-Click Prompt Chips -->
+            <div class="flex flex-wrap gap-1.5">
+              <button class="ai-chip px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">Latest NEET 2027 NMC Syllabus News</button>
+              <button class="ai-chip px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">Build Today's Plan from My Noise REP &amp; PW Queue</button>
+              <button class="ai-chip px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">Why Was My Efficiency Low?</button>
+              <button class="ai-chip px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">Screen Time Detox Plan</button>
+              <button class="ai-chip px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">High-Yield Physics Chapters for NEET 2027</button>
+              <button class="ai-chip px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">Check My Gut, Sleep &amp; Supplement Timing</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="aiChatMessages" class="h-80 overflow-y-auto space-y-3 p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-indigo-600/10 border border-indigo-500/20 text-slate-800 dark:text-slate-200">
+                <strong>AI Coach:</strong> Ready! Ask me about your NEET 2027 study plan, Noise REP recovery, PW lecture schedule, or toggle Live Google Web Search for latest NTA/NMC updates.
+              </div>
+            </div>
+
+            <!-- Chat Input -->
+            <form id="aiChatForm" class="flex gap-2">
+              <input type="text" id="aiChatInput" placeholder="Ask your Bio-Study AI Coach anything..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" id="aiSendBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">Send</button>
+            </form>
+
+            <!-- Privacy Inspector Drawer -->
+            <details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3">
+              <summary class="text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">🔒 Inspect Exact Anonymized Data Sent to AI</summary>
+              <pre id="aiPrivacyPreview" class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-pre-wrap"></pre>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 10: INSIGHTS & ANALYTICS                              -->
+        <!-- ========================================================= -->
+        <section id="tab-insights" class="tab-panel hidden space-y-5">
+          <div id="correlationCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold mb-3">Study Time &amp; Efficiency Trend</h3>
+              <div class="h-60"><canvas id="chartTrend"></canvas></div>
+            </div>
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold mb-3">Subject Distribution (Hours)</h3>
+              <div class="h-60"><canvas id="chartSubject"></canvas></div>
+            </div>
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold mb-3">Noise REP Recovery vs. Study Efficiency</h3>
+              <div class="h-60"><canvas id="chartRecovery"></canvas></div>
+            </div>
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold mb-3">Mental Focus Breakdown</h3>
+              <div class="h-60"><canvas id="chartFocus"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 11: SETUP, CLOUD SYNC & PRIVACY VAULT                 -->
+        <!-- ========================================================= -->
+        <section id="tab-vault" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- BYO Free Google AI Studio Key -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🔑 BYO Free Google AI Studio Key</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Stored only on your device. Works completely free without any paid subscription.</p>
+              <input type="password" id="vaultApiKey" placeholder="Paste your Gemini API Key (optional inside preview)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Model</label>
+                  <select id="vaultAiModel" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+                    <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Daily Soft Cap (<span id="vaultCapUsed">0</span> used)</label>
+                  <input type="number" id="vaultAiCap" value="20" min="5" max="200" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+                </div>
+              </div>
+              <button id="saveAiVaultBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">💾 Save AI Settings</button>
+            </div>
+
+            <!-- BYO Free Firebase Cloud Sync -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">☁️ BYO Free Firebase Cloud Sync</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Paste your Firebase Web Config JSON to sync across phone &amp; laptop privately.</p>
+              <textarea id="vaultFbConfig" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono outline-none"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button id="saveFbVaultBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">🔗 Connect Firebase</button>
+                <button id="copyFbRulesBtn" class="px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">📋 Copy Security Rules</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backup, Sample Data & Reset -->
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">📦 Data Backup &amp; Sample Preview</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Export your entire OS to JSON or load sample NEET 2027 data to test all charts.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="loadSampleBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">✨ Load Sample NEET Data</button>
+              <button id="exportJsonBtn" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">⬇️ Export JSON</button>
+              <label class="cursor-pointer px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">
+                ⬆️ Import JSON
+                <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+              </label>
+              <button id="resetAllBtn" class="px-4 py-2 rounded-xl bg-rose-600/15 text-rose-500 hover:bg-rose-600/25 text-xs font-bold">🗑️ Clear Data</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR                              -->
+  <!-- ========================================================= -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 py-1.5 text-[11px] font-bold">
+    <button data-tab="today" class="mob-nav flex flex-col items-center py-1 text-indigo-600 dark:text-indigo-400">
+      <span class="text-lg">🏠</span><span>Today</span>
+    </button>
+    <button data-tab="portal" class="mob-nav flex flex-col items-center py-1 text-slate-500 dark:text-slate-400">
+      <span class="text-lg">🎬</span><span>Portal</span>
+    </button>
+    <button data-tab="study" class="mob-nav flex flex-col items-center py-1 text-slate-500 dark:text-slate-400">
+      <span class="text-lg">📚</span><span>Study</span>
+    </button>
+    <button data-tab="health" class="mob-nav flex flex-col items-center py-1 text-slate-500 dark:text-slate-400">
+      <span class="text-lg">⌚</span><span>Health</span>
+    </button>
+    <button data-tab="ai" class="mob-nav flex flex-col items-center py-1 text-slate-500 dark:text-slate-400">
+      <span class="text-lg">🤖</span><span>AI Coach</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (NO browser alert() or confirm() used)             -->
+  <!-- ========================================================= -->
+  <!-- Add Shortcut Modal -->
+  <div id="shortcutModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <h3 class="text-base font-extrabold">Add Custom Study Shortcut</h3>
+      <form id="shortcutForm" class="space-y-3">
+        <input type="text" id="scName" required placeholder="App / Site Name (e.g., Allen, AnkiWeb)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <input type="url" id="scUrl" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <input type="text" id="scIcon" placeholder="Emoji Icon (e.g., 📘)" value="🌐" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('shortcutModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Target Date Modal -->
+  <div id="dateModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <h3 class="text-base font-extrabold">Edit NEET 2027 Target Date</h3>
+      <input type="date" id="targetDateInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('dateModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button id="saveTargetDateBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <h3 id="confirmTitle" class="text-base font-extrabold">Confirm</h3>
+      <p id="confirmMsg" class="text-xs text-slate-500 dark:text-slate-400"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-5 right-5 z-50 bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-3 rounded-xl shadow-xl text-xs font-bold"></div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. CONSTANTS & OFFICIAL 50-UNIT NMC NEET SYLLABUS
+    // =========================================================
+    const REVISION_DAYS = [1, 3, 7, 15, 30];
+
+    const NMC_SYLLABUS = [
+      // Physics (20 Units)
+      { id: "P01", subject: "Physics", name: "Physics and Measurement" },
+      { id: "P02", subject: "Physics", name: "Kinematics" },
+      { id: "P03", subject: "Physics", name: "Laws of Motion" },
+      { id: "P04", subject: "Physics", name: "Work, Energy and Power" },
+      { id: "P05", subject: "Physics", name: "Rotational Motion" },
+      { id: "P06", subject: "Physics", name: "Gravitation" },
+      { id: "P07", subject: "Physics", name: "Properties of Solids and Liquids" },
+      { id: "P08", subject: "Physics", name: "Thermodynamics" },
+      { id: "P09", subject: "Physics", name: "Kinetic Theory of Gases" },
+      { id: "P10", subject: "Physics", name: "Oscillations and Waves" },
+      { id: "P11", subject: "Physics", name: "Electrostatics" },
+      { id: "P12", subject: "Physics", name: "Current Electricity" },
+      { id: "P13", subject: "Physics", name: "Magnetic Effects of Current and Magnetism" },
+      { id: "P14", subject: "Physics", name: "Electromagnetic Induction and Alternating Currents" },
+      { id: "P15", subject: "Physics", name: "Electromagnetic Waves" },
+      { id: "P16", subject: "Physics", name: "Optics" },
+      { id: "P17", subject: "Physics", name: "Dual Nature of Matter and Radiation" },
+      { id: "P18", subject: "Physics", name: "Atoms and Nuclei" },
+      { id: "P19", subject: "Physics", name: "Electronic Devices" },
+      { id: "P20", subject: "Physics", name: "Experimental Skills" },
+      // Chemistry (20 Units)
+      { id: "C01", subject: "Chemistry", name: "Some Basic Concepts in Chemistry" },
+      { id: "C02", subject: "Chemistry", name: "Atomic Structure" },
+      { id: "C03", subject: "Chemistry", name: "Chemical Bonding and Molecular Structure" },
+      { id: "C04", subject: "Chemistry", name: "Chemical Thermodynamics" },
+      { id: "C05", subject: "Chemistry", name: "Solutions" },
+      { id: "C06", subject: "Chemistry", name: "Equilibrium" },
+      { id: "C07", subject: "Chemistry", name: "Redox Reactions and Electrochemistry" },
+      { id: "C08", subject: "Chemistry", name: "Chemical Kinetics" },
+      { id: "C09", subject: "Chemistry", name: "Classification of Elements and Periodicity" },
+      { id: "C10", subject: "Chemistry", name: "p-Block Elements" },
+      { id: "C11", subject: "Chemistry", name: "d- and f-Block Elements" },
+      { id: "C12", subject: "Chemistry", name: "Coordination Compounds" },
+      { id: "C13", subject: "Chemistry", name: "Purification & Characterisation of Organic Compounds" },
+      { id: "C14", subject: "Chemistry", name: "Some Basic Principles of Organic Chemistry" },
+      { id: "C15", subject: "Chemistry", name: "Hydrocarbons" },
+      { id: "C16", subject: "Chemistry", name: "Organic Compounds Containing Halogens" },
+      { id: "C17", subject: "Chemistry", name: "Organic Compounds Containing Oxygen" },
+      { id: "C18", subject: "Chemistry", name: "Organic Compounds Containing Nitrogen" },
+      { id: "C19", subject: "Chemistry", name: "Biomolecules" },
+      { id: "C20", subject: "Chemistry", name: "Principles Related to Practical Chemistry" },
+      // Biology (10 Units)
+      { id: "B01", subject: "Biology", name: "Diversity in Living World" },
+      { id: "B02", subject: "Biology", name: "Structural Organisation in Animals and Plants" },
+      { id: "B03", subject: "Biology", name: "Cell Structure and Function" },
+      { id: "B04", subject: "Biology", name: "Plant Physiology" },
+      { id: "B05", subject: "Biology", name: "Human Physiology" },
+      { id: "B06", subject: "Biology", name: "Reproduction" },
+      { id: "B07", subject: "Biology", name: "Genetics and Evolution" },
+      { id: "B08", subject: "Biology", name: "Biology and Human Welfare" },
+      { id: "B09", subject: "Biology", name: "Biotechnology and Its Applications" },
+      { id: "B10", subject: "Biology", name: "Ecology and Environment" }
+    ];
+
+    const DEFAULT_SHORTCUTS = [
+      { id: "sc_pw", name: "Physics Wallah", url: "https://www.pw.live", icon: "⚡" },
+      { id: "sc_yt", name: "YouTube", url: "https://www.youtube.com", icon: "▶️" },
+      { id: "sc_ncert", name: "NCERT eBooks", url: "https://ncert.nic.in/textbook.php", icon: "📘" },
+      { id: "sc_drive", name: "Drive Notes", url: "https://drive.google.com", icon: "📁" },
+      { id: "sc_nta", name: "NTA NEET", url: "https://neet.nta.nic.in", icon: "🏛️" }
+    ];
+
+    const USER_PW_LECTURE = {
+      id: "lec_pw_default",
+      title: "PW Batch Lecture (Saved Link)",
+      platform: "PW Live",
+      subject: "Physics",
+      unit: "",
+      duration: 90,
+      status: "To Watch",
+      notes: "Saved Physics Wallah batch video link",
+      url: "https://www.pw.live/watch/?batchSlug=693fafdb626a05be66a7edd4&batchSubjectId=694010dd7d7a04cb0ba1ce2c&subjectSlug=694010dd7d7a04cb0ba1ce2c&topicSlug=all&scheduleId=69b1b7999065d6a94b73217a&type=penpencilvdo&isPPJEnabled=true&entryPoint=BATCH_LECTURE_VIDEOS_69b1b7999065d6a94b73217a&learn2Earn=true&parentId=693fafdb626a05be66a7edd4&vType=BATCHES&childId=69b1b7999065d6a94b73217a"
+    };
+
+    const FOCUS_STATES = [
+      { id: "100% Deep Focus", emoji: "🔥", score: 100, isLow: false },
+      { id: "Moderate", emoji: "🙂", score: 75, isLow: false },
+      { id: "Sleepy", emoji: "😴", score: 35, isLow: true },
+      { id: "Distracted", emoji: "📱", score: 25, isLow: true },
+      { id: "Anxious", emoji: "😰", score: 45, isLow: true }
+    ];
+
+    const FACTORS = [
+      "Well Rested", "Quiet Room", "High Motivation",
+      "Lack of Sleep", "Post-Meal Slump", "Phone Distraction",
+      "Constipation / Discomfort", "Noise", "Headache"
+    ];
+
+    // =========================================================
+    // 2. STATE & STORAGE
+    // =========================================================
+    const LOCAL_KEY = "neet2027_bio_study_os_v3";
+    const VAULT_KEY = "neet2027_vault_v3";
+
+    let state = {
+      targetDate: "2027-05-02",
+      shortcuts: [...DEFAULT_SHORTCUTS],
+      lectures: [USER_PW_LECTURE],
+      sessions: [],
+      topicMeta: {},
+      syllabus: {}, // id -> "Not Started" | "In Progress" | "Completed" | "Revised"
+      noiseLogs: [], // { date, sleep, recovery, effort, hours, hrv, rhr, spo2, wake }
+      meals: [], // { id, date, type, heaviness, food, time }
+      water: {}, // date -> count
+      gutLogs: [], // { date, status, notes }
+      screenLogs: [], // { date, total, study, distract, pickups, topApp }
+      supplements: [] // { id, date, time, name }
+    };
+
+    let vault = {
+      apiKey: "",
+      model: "gemini-3-flash-preview",
+      dailyCap: 20,
+      capDate: "",
+      capUsed: 0,
+      fbConfig: ""
+    };
+
+    let selectedFactors = new Set();
+    let activeSylFilter = "ALL";
+    let confirmCb = null;
+    let charts = {};
+
+    // Firebase runtime
+    let db = null, auth = null, currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'neet-2027-os';
+
+    // =========================================================
+    // 3. UTILITIES
+    // =========================================================
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr + "T00:00:00");
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function diffDays(a, b) {
+      return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
+    }
+
+    function fmtDur(m) {
+      if (!m || m <= 0) return "0m";
+      const h = Math.floor(m / 60), r = m % 60;
+      return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`;
+    }
+
+    function fmtHMS(sec) {
+      const s = Math.max(0, sec);
+      return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    window.closeModal = id => document.getElementById(id).classList.add("hidden");
+
+    function openConfirm(title, msg, cb) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMsg").textContent = msg;
+      confirmCb = cb;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      closeModal("confirmModal");
+      if (confirmCb) confirmCb();
+    });
+
+    function detectPlatform(url) {
+      const u = (url || "").toLowerCase();
+      if (u.includes("pw.live") || u.includes("penpencil")) return "PW Live";
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("drive.google.com")) return "Google Drive";
+      if (u.includes("ncert.nic.in")) return "NCERT";
+      return "Web";
+    }
+
+    function extractYouTubeEmbed(url) {
+      try {
+        const u = new URL(url);
+        if (u.searchParams.get("list") && !u.searchParams.get("v")) {
+          return `https://www.youtube-nocookie.com/embed/videoseries?list=${u.searchParams.get("list")}`;
+        }
+        let vid = u.searchParams.get("v");
+        if (!vid && u.hostname.includes("youtu.be")) vid = u.pathname.slice(1);
+        if (!vid && u.pathname.includes("/live/")) vid = u.pathname.split("/live/")[1].split("/")[0];
+        if (!vid && u.pathname.includes("/embed/")) vid = u.pathname.split("/embed/")[1].split("/")[0];
+        if (vid) return `https://www.youtube-nocookie.com/embed/${vid}?rel=0`;
+      } catch (e) {}
+      return null;
+    }
+
+    // =========================================================
+    // 4. PERSISTENCE (LOCAL + FIREBASE FIRESTORE)
+    // =========================================================
+    function loadLocal() {
+      try {
+        const v = localStorage.getItem(VAULT_KEY);
+        if (v) vault = { ...vault, ...JSON.parse(v) };
+        const s = localStorage.getItem(LOCAL_KEY);
+        if (s) {
+          const parsed = JSON.parse(s);
+          state = { ...state, ...parsed };
+          if (!state.lectures || state.lectures.length === 0) state.lectures = [USER_PW_LECTURE];
+          if (!state.shortcuts || state.shortcuts.length === 0) state.shortcuts = [...DEFAULT_SHORTCUTS];
+        }
+      } catch (e) {}
+    }
+
+    async function saveState() {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+      if (db && currentUser) {
+        try {
+          setSyncUI("Syncing...", "amber");
+          const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'neetBioOS', 'state');
+          await setDoc(ref, { json: JSON.stringify(state), updatedAt: new Date().toISOString() });
+          setSyncUI("Cloud Synced", "emerald");
+        } catch (e) {
+          setSyncUI("Local Fallback", "amber");
+        }
+      }
+    }
+
+    function setSyncUI(text, color) {
+      const dot = document.getElementById("syncDotDesktop");
+      const lbl = document.getElementById("syncTextDesktop");
+      if (dot) dot.className = `w-2 h-2 rounded-full bg-${color}-400`;
+      if (lbl) lbl.textContent = text;
+    }
+
+    async function initFirebase() {
+      try {
+        let cfg = null;
+        if (vault.fbConfig) {
+          cfg = JSON.parse(vault.fbConfig);
+        } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          cfg = JSON.parse(__firebase_config);
+        }
+        if (!cfg) { setSyncUI("Local Mode", "amber"); return; }
+
+        const app = initializeApp(cfg);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !vault.fbConfig) {
+          currentUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+        } else {
+          currentUser = (await signInAnonymously(auth)).user;
+        }
+
+        if (currentUser) {
+          setSyncUI("Cloud Synced", "emerald");
+          const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'neetBioOS', 'state');
+          onSnapshot(ref, (snap) => {
+            if (snap.exists() && snap.data().json) {
+              const remote = JSON.parse(snap.data().json);
+              state = { ...state, ...remote };
+              try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+              renderAll();
+            }
+          }, () => setSyncUI("Local Mode", "amber"));
+        }
+      } catch (e) {
+        setSyncUI("Local Mode", "amber");
+      }
+    }
+
+    // =========================================================
+    // 5. NAVIGATION & THEME
+    // =========================================================
+    const PAGE_TITLES = {
+      today: "Today & Smart Routine",
+      portal: "Study Portal & Lecture Launcher",
+      study: "Study & Efficiency Tracker",
+      syllabus: "Official NMC NEET 2027 Syllabus",
+      revisions: "Spaced Repetition & Master Topics",
+      health: "Noise REP Band, Meals & Gut",
+      screentime: "Mobile Screen Time & Detox",
+      supplements: "Supplements & Timing Advisor",
+      ai: "Bio-Study AI Coach",
+      insights: "Insights & Behavioral Analytics",
+      vault: "Sync & Privacy Vault"
+    };
+
+    window.switchTab = function(tab) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const panel = document.getElementById(`tab-${tab}`);
+      if (panel) panel.classList.remove("hidden");
+      document.getElementById("pageTitle").textContent = PAGE_TITLES[tab] || "NEET 2027 OS";
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.className = b.dataset.tab === tab
+          ? "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition bg-indigo-600 text-white shadow-sm"
+          : "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+      });
+
+      document.querySelectorAll(".mob-nav").forEach(b => {
+        b.className = b.dataset.tab === tab
+          ? "mob-nav flex flex-col items-center py-1 text-indigo-600 dark:text-indigo-400"
+          : "mob-nav flex flex-col items-center py-1 text-slate-500 dark:text-slate-400";
+      });
+
+      if (tab === "insights") renderCharts();
+      if (tab === "ai") updatePrivacyPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll(".nav-btn, .mob-nav, .mob-chip").forEach(b => {
+      b.addEventListener("click", () => switchTab(b.dataset.tab));
+    });
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.querySelectorAll(".theme-icon").forEach(i => i.textContent = isDark ? "☀️" : "🌙");
+      if (!document.getElementById("tab-insights").classList.contains("hidden")) renderCharts();
+    }
+    document.getElementById("themeToggleDesktop").addEventListener("click", toggleTheme);
+    document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
+
+    // =========================================================
+    // 6. ACTIVE LECTURE TRACKER BAR (PERSISTENT ACROSS TABS)
+    // =========================================================
+    let activeLec = null; // { id, title, platform, subject, url, seconds, paused, interval }
+
+    window.launchLectureAutoTrack = function(lecId, popOut = false) {
+      const lec = state.lectures.find(l => l.id === lecId);
+      if (!lec) return;
+
+      if (popOut) {
+        window.open(lec.url, 'NEETStudyPortal', 'width=1050,height=720,noopener');
+      } else {
+        window.open(lec.url, '_blank', 'noopener,noreferrer');
+      }
+
+      lec.status = "Watching";
+      saveState();
+      startActiveLectureBar(lec);
+      showToast(`🚀 Launched "${lec.title}" — Auto-Tracking started!`);
+    };
+
+    window.watchYouTubeInside = function(lecId) {
+      const lec = state.lectures.find(l => l.id === lecId);
+      if (!lec) return;
+      const embedUrl = extractYouTubeEmbed(lec.url);
+      if (!embedUrl) {
+        window.open(lec.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      document.getElementById("ytTheaterTitle").textContent = lec.title;
+      document.getElementById("ytIframe").src = embedUrl;
+      document.getElementById("ytQuickNotes").value = lec.notes || "";
+      document.getElementById("ytTheaterContainer").classList.remove("hidden");
+      lec.status = "Watching";
+      saveState();
+      startActiveLectureBar(lec);
+      document.getElementById("ytTheaterContainer").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function startActiveLectureBar(lec) {
+      if (activeLec && activeLec.interval) clearInterval(activeLec.interval);
+      activeLec = { ...lec, seconds: 0, paused: false, interval: null };
+      document.getElementById("activeLecPlatform").textContent = lec.platform;
+      document.getElementById("activeLecTitle").textContent = lec.title;
+      document.getElementById("activeLecTimer").textContent = "00:00:00";
+      document.getElementById("activeLecPauseBtn").textContent = "⏸ Pause";
+      document.getElementById("activeLectureBar").classList.remove("hidden");
+
+      activeLec.interval = setInterval(() => {
+        if (!activeLec.paused) {
+          activeLec.seconds++;
+          document.getElementById("activeLecTimer").textContent = fmtHMS(activeLec.seconds);
+        }
+      }, 1000);
+    }
+
+    document.getElementById("activeLecPauseBtn").addEventListener("click", () => {
+      if (!activeLec) return;
+      activeLec.paused = !activeLec.paused;
+      document.getElementById("activeLecPauseBtn").textContent = activeLec.paused ? "▶ Resume" : "⏸ Pause";
+    });
+
+    function finishActiveLecture() {
+      if (!activeLec) return;
+      clearInterval(activeLec.interval);
+      const mins = Math.max(5, Math.round(activeLec.seconds / 60));
+      const lecObj = state.lectures.find(l => l.id === activeLec.id);
+      if (lecObj) {
+        lecObj.status = "Completed";
+        const ytNotes = document.getElementById("ytQuickNotes").value.trim();
+        if (ytNotes && !document.getElementById("ytTheaterContainer").classList.contains("hidden")) {
+          lecObj.notes = ytNotes;
+        }
+      }
+
+      // Pre-fill Study Logger
+      document.getElementById("studySubject").value = activeLec.subject || "Physics";
+      document.getElementById("studyTopic").value = activeLec.title;
+      document.getElementById("studyAimed").value = activeLec.duration || mins;
+      document.getElementById("studyActual").value = mins;
+      syncEfficiencySlider();
+      document.getElementById("studyLecUrl").value = activeLec.url;
+
+      document.getElementById("activeLectureBar").classList.add("hidden");
+      document.getElementById("ytTheaterContainer").classList.add("hidden");
+      document.getElementById("ytIframe").src = "";
+      activeLec = null;
+      saveState();
+      switchTab("study");
+      showToast(`✅ Lecture finished (${mins}m)! Review & save to schedule Ebbinghaus revision.`);
+    }
+
+    document.getElementById("activeLecFinishBtn").addEventListener("click", finishActiveLecture);
+    document.getElementById("ytSaveNotesFinishBtn").addEventListener("click", finishActiveLecture);
+
+    document.getElementById("activeLecCancelBtn").addEventListener("click", () => {
+      if (activeLec && activeLec.interval) clearInterval(activeLec.interval);
+      activeLec = null;
+      document.getElementById("activeLectureBar").classList.add("hidden");
+    });
+
+    document.getElementById("closeYtTheaterBtn").addEventListener("click", () => {
+      document.getElementById("ytTheaterContainer").classList.add("hidden");
+      document.getElementById("ytIframe").src = "";
+    });
+
+    // =========================================================
+    // 7. STUDY PORTAL FORMS & SHORTCUTS
+    // =========================================================
+    document.getElementById("lecUrl").addEventListener("input", (e) => {
+      const p = detectPlatform(e.target.value);
+      document.getElementById("lecPlatformPreview").textContent = `Detected Platform: ${p}`;
+    });
+
+    document.getElementById("addLectureForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const url = document.getElementById("lecUrl").value.trim();
+      const title = document.getElementById("lecTitle").value.trim();
+      if (!url || !title) return;
+      state.lectures.unshift({
+        id: "lec_" + Date.now(),
+        url,
+        title,
+        platform: detectPlatform(url),
+        subject: document.getElementById("lecSubject").value,
+        duration: parseInt(document.getElementById("lecDuration").value, 10) || 60,
+        status: document.getElementById("lecStatus").value,
+        unit: document.getElementById("lecUnit").value,
+        notes: document.getElementById("lecNotes").value.trim()
+      });
+      e.target.reset();
+      await saveState();
+      showToast("💾 Lecture added to your Study Portal!");
+    });
+
+    document.getElementById("lecFilterStatus").addEventListener("change", renderPortal);
+
+    window.cycleLecStatus = async function(id) {
+      const order = ["To Watch", "Watching", "Completed", "Needs Revision"];
+      const lec = state.lectures.find(l => l.id === id);
+      if (!lec) return;
+      lec.status = order[(order.indexOf(lec.status) + 1) % order.length];
+      await saveState();
+    };
+
+    window.copyLecUrl = function(url) {
+      copyText(url);
+      showToast("📋 Link copied to clipboard!");
+    };
+
+    window.deleteLec = function(id) {
+      openConfirm("Remove Lecture?", "Remove this link from your Study Portal?", async () => {
+        state.lectures = state.lectures.filter(l => l.id !== id);
+        await saveState();
+      });
+    };
+
+    document.getElementById("openAddShortcutBtn").addEventListener("click", () => {
+      document.getElementById("shortcutModal").classList.remove("hidden");
+    });
+
+    document.getElementById("shortcutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state.shortcuts.push({
+        id: "sc_" + Date.now(),
+        name: document.getElementById("scName").value.trim(),
+        url: document.getElementById("scUrl").value.trim(),
+        icon: document.getElementById("scIcon").value.trim() || "🌐"
+      });
+      e.target.reset();
+      closeModal("shortcutModal");
+      await saveState();
+      showToast("Shortcut pinned!");
+    });
+
+    // =========================================================
+    // 8. STUDY TIMER & EFFICIENCY LOGGER
+    // =========================================================
+    let tMode = "stopwatch", tRun = false, tInt = null, tElapsed = 0, tRem = 0;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById("timerDisplay").textContent = fmtHMS(tMode === "stopwatch" ? tElapsed : tRem);
+    }
+
+    function resetTimer() {
+      clearInterval(tInt); tRun = false; tElapsed = 0;
+      tRem = tMode === "pomo25" ? 1500 : (tMode === "pomo50" ? 3000 : 0);
+      document.getElementById("timerStartPauseBtn").textContent = "▶ Start";
+      document.getElementById("timerStatusPill").textContent = "Ready";
+      updateTimerDisplay();
+    }
+
+    document.querySelectorAll(".tmode-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        tMode = b.dataset.tmode;
+        document.querySelectorAll(".tmode-btn").forEach(x => x.className = "tmode-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400");
+        b.className = "tmode-btn py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm";
+        resetTimer();
+      });
+    });
+
+    document.getElementById("timerStartPauseBtn").addEventListener("click", () => {
+      if (tRun) {
+        clearInterval(tInt); tRun = false;
+        document.getElementById("timerStartPauseBtn").textContent = "▶ Resume";
+        document.getElementById("timerStatusPill").textContent = "Paused";
+      } else {
+        tRun = true;
+        document.getElementById("timerStartPauseBtn").textContent = "⏸ Pause";
+        document.getElementById("timerStatusPill").textContent = "Focusing";
+        tInt = setInterval(() => {
+          tElapsed++;
+          if (tMode !== "stopwatch") {
+            tRem--;
+            if (tRem <= 0) {
+              clearInterval(tInt); tRun = false;
+              playChime();
+              document.getElementById("timerStartPauseBtn").textContent = "▶ Start";
+              document.getElementById("timerStatusPill").textContent = "Done!";
+              showToast("🎉 Focus block completed!");
+            }
+          }
+          updateTimerDisplay();
+        }, 1000);
+      }
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+    document.getElementById("timerFillBtn").addEventListener("click", () => {
+      clearInterval(tInt); tRun = false;
+      const mins = Math.max(5, Math.round(tElapsed / 60));
+      document.getElementById("studyActual").value = mins;
+      syncEfficiencySlider();
+      showToast(`Filled ${mins}m into Actual Completed Mins!`);
+    });
+
+    function syncEfficiencySlider() {
+      const a = parseInt(document.getElementById("studyAimed").value, 10) || 60;
+      const c = parseInt(document.getElementById("studyActual").value, 10) || 0;
+      const pct = Math.min(100, Math.max(10, Math.round((c / a) * 100)));
+      document.getElementById("studyEffSlider").value = pct;
+      document.getElementById("studyEffVal").textContent = `${pct}%`;
+    }
+    document.getElementById("studyAimed").addEventListener("input", syncEfficiencySlider);
+    document.getElementById("studyActual").addEventListener("input", syncEfficiencySlider);
+    document.getElementById("studyEffSlider").addEventListener("input", (e) => {
+      document.getElementById("studyEffVal").textContent = `${e.target.value}%`;
+    });
+
+    document.getElementById("studyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const subject = document.getElementById("studySubject").value;
+      const topic = document.getElementById("studyTopic").value.trim();
+      const aimed = parseInt(document.getElementById("studyAimed").value, 10) || 60;
+      const actual = parseInt(document.getElementById("studyActual").value, 10) || 30;
+      const eff = parseInt(document.getElementById("studyEffSlider").value, 10) || 80;
+      const focus = document.getElementById("studyFocus").value;
+      const date = document.getElementById("studyDate").value || todayStr();
+      const lecUrl = document.getElementById("studyLecUrl").value.trim();
+      const factors = Array.from(selectedFactors);
+
+      const fObj = FOCUS_STATES.find(f => f.id === focus) || FOCUS_STATES[0];
+      const lowEncoding = fObj.isLow || eff < 60;
+
+      state.sessions.unshift({
+        id: "s_" + Date.now(), subject, topic, aimed, actual, eff, focus, factors, date, lecUrl
+      });
+
+      const key = `${subject}::${topic}`;
+      const prev = state.topicMeta[key];
+      const stage = prev ? Math.min(5, prev.stage + (lowEncoding ? 0 : 1)) : 1;
+      const interval = lowEncoding ? 1 : REVISION_DAYS[stage - 1];
+      state.topicMeta[key] = { subject, topic, stage, lastStudied: date, nextDue: addDays(date, interval), lowEncoding };
+
+      document.getElementById("studyTopic").value = "";
+      document.getElementById("studyLecUrl").value = "";
+      selectedFactors.clear();
+      renderStudyControls();
+      await saveState();
+      showToast(lowEncoding ? "Saved! Low Encoding flagged — urgent recall tomorrow." : "Study session saved & revision scheduled!");
+    });
+
+    window.markTopicRevised = async function(key) {
+      const m = state.topicMeta[key];
+      if (!m) return;
+      const nextStage = Math.min(5, m.stage + 1);
+      const t = todayStr();
+      m.stage = nextStage;
+      m.lastStudied = t;
+      m.nextDue = addDays(t, REVISION_DAYS[nextStage - 1]);
+      m.lowEncoding = false;
+      state.sessions.unshift({
+        id: "rev_" + Date.now(), subject: m.subject, topic: m.topic, aimed: 20, actual: 20, eff: 95,
+        focus: "100% Deep Focus", factors: ["Active Recall"], date: t, lecUrl: ""
+      });
+      await saveState();
+      showToast(`✅ Revised! Advanced to Stage ${nextStage}/5.`);
+    };
+
+    window.deleteSession = function(id) {
+      openConfirm("Delete Session?", "Remove this study log?", async () => {
+        state.sessions = state.sessions.filter(s => s.id !== id);
+        await saveState();
+      });
+    };
+
+    // =========================================================
+    // 9. HEALTH, MEALS, GUT, SCREEN TIME & SUPPLEMENTS
+    // =========================================================
+    document.getElementById("noiseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entry = {
+        date: todayStr(),
+        sleep: parseInt(document.getElementById("nSleep").value, 10) || 0,
+        recovery: parseInt(document.getElementById("nRecovery").value, 10) || 0,
+        effort: parseInt(document.getElementById("nEffort").value, 10) || 0,
+        hours: parseFloat(document.getElementById("nHours").value) || 0,
+        hrv: parseInt(document.getElementById("nHrv").value, 10) || 0,
+        rhr: parseInt(document.getElementById("nRhr").value, 10) || 0,
+        spo2: parseInt(document.getElementById("nSpo2").value, 10) || 0,
+        wake: document.getElementById("nWake").value || "06:30"
+      };
+      state.noiseLogs = state.noiseLogs.filter(x => x.date !== entry.date);
+      state.noiseLogs.unshift(entry);
+      await saveState();
+      showToast("⌚ Noise REP scores saved!");
+    });
+
+    document.getElementById("addWaterBtn").addEventListener("click", async () => {
+      const t = todayStr();
+      state.water[t] = (state.water[t] || 0) + 1;
+      await saveState();
+    });
+
+    document.getElementById("mealForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state.meals.unshift({
+        id: "m_" + Date.now(), date: todayStr(),
+        type: document.getElementById("mealType").value,
+        heaviness: document.getElementById("mealHeaviness").value,
+        food: document.getElementById("mealFood").value.trim(),
+        time: new Date().toTimeString().slice(0, 5)
+      });
+      document.getElementById("mealFood").value = "";
+      await saveState();
+      showToast("🍽️ Meal logged!");
+    });
+
+    document.getElementById("gutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = todayStr();
+      state.gutLogs = state.gutLogs.filter(g => g.date !== t);
+      state.gutLogs.unshift({
+        date: t,
+        status: document.getElementById("gutStatus").value,
+        notes: document.getElementById("gutNotes").value.trim()
+      });
+      document.getElementById("gutNotes").value = "";
+      await saveState();
+      showToast("🩺 Gut status logged!");
+    });
+
+    document.getElementById("screenForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = todayStr();
+      state.screenLogs = state.screenLogs.filter(s => s.date !== t);
+      state.screenLogs.unshift({
+        date: t,
+        total: parseInt(document.getElementById("stTotal").value, 10) || 0,
+        study: parseInt(document.getElementById("stStudy").value, 10) || 0,
+        distract: parseInt(document.getElementById("stDistract").value, 10) || 0,
+        pickups: parseInt(document.getElementById("stPickups").value, 10) || 0,
+        topApp: document.getElementById("stTopApp").value.trim() || "Social"
+      });
+      await saveState();
+      showToast("📱 Screen time logged!");
+    });
+
+    // Supplement Advisor
+    document.getElementById("checkSuppBtn").addEventListener("click", () => {
+      const name = document.getElementById("suppName").value;
+      const time = document.getElementById("suppTime").value || new Date().toTimeString().slice(0, 5);
+      const hour = parseInt(time.split(":")[0], 10);
+      const recentConstip = state.gutLogs.slice(0, 2).some(g => g.status.includes("Constipation"));
+
+      let verdict = "✅ Safe to take now. No major sleep or study conflict detected.";
+      let tone = "emerald";
+
+      if (name === "Caffeine / Coffee" && hour >= 15) {
+        verdict = "⚠️ AVOID NOW: Taking caffeine after 3:00 PM can disrupt deep sleep and lower tomorrow's Noise REP Sleep & Recovery scores.";
+        tone = "rose";
+      } else if (name === "Vitamin B-Complex" && hour >= 18) {
+        verdict = "⚠️ CAUTION: B-Complex is energizing and best taken in the morning/afternoon so it doesn't delay sleep onset.";
+        tone = "amber";
+      } else if (name === "Iron Supplement" && recentConstip) {
+        verdict = "⚠️ GUT WARNING: You logged constipation recently. Iron supplements can worsen constipation — increase water/fiber or consult your doctor.";
+        tone = "rose";
+      } else if (name === "Magnesium Glycinate" && hour < 19) {
+        verdict = "💡 TIMING TIP: Magnesium Glycinate promotes relaxation; best taken 45–60 mins before bedtime rather than before a heavy Physics session.";
+        tone = "amber";
+      }
+
+      const box = document.getElementById("suppVerdictBox");
+      box.className = `p-4 rounded-xl text-xs leading-relaxed border bg-${tone}-500/10 border-${tone}-500/30 text-${tone}-700 dark:text-${tone}-300`;
+      box.textContent = verdict;
+      box.classList.remove("hidden");
+    });
+
+    document.getElementById("logSuppBtn").addEventListener("click", async () => {
+      state.supplements.unshift({
+        id: "sup_" + Date.now(),
+        date: todayStr(),
+        time: document.getElementById("suppTime").value || new Date().toTimeString().slice(0, 5),
+        name: document.getElementById("suppName").value
+      });
+      await saveState();
+      showToast("💊 Supplement logged!");
+    });
+
+    // =========================================================
+    // 10. GEMINI AI COACH + LIVE WEB SEARCH + VISION AUTO-FILL
+    // =========================================================
+    function buildAnonymizedTelemetry() {
+      const t = todayStr();
+      const latestNoise = state.noiseLogs[0] || null;
+      const latestScreen = state.screenLogs[0] || null;
+      const latestGut = state.gutLogs[0] || null;
+      const dueRevs = Object.values(state.topicMeta).filter(m => m.nextDue <= t).map(m => `${m.subject}: ${m.topic}`);
+      const sylDone = Object.values(state.syllabus).filter(v => v === "Completed" || v === "Revised").length;
+      const pwQueue = state.lectures.filter(l => l.status !== "Completed").slice(0, 5).map(l => `${l.platform} - ${l.title} (${l.subject})`);
+      return {
+        date: t,
+        daysToNEET2027: diffDays(t, state.targetDate),
+        noiseREP: latestNoise,
+        screenTime: latestScreen,
+        gutStatus: latestGut,
+        waterGlassesToday: state.water[t] || 0,
+        syllabusCompletedUnits: `${sylDone}/50`,
+        dueRevisionsToday: dueRevs.slice(0, 6),
+        pendingLectures: pwQueue,
+        recentStudySessions: state.sessions.slice(0, 5).map(s => ({ subject: s.subject, topic: s.topic, mins: s.actual, eff: s.eff, focus: s.focus }))
+      };
+    }
+
+    function updatePrivacyPreview() {
+      document.getElementById("aiPrivacyPreview").textContent = JSON.stringify(buildAnonymizedTelemetry(), null, 2);
+    }
+
+    async function callGemini(prompt, useSearch = false, base64Image = null, mimeType = "image/png") {
+      const t = todayStr();
+      if (vault.capDate !== t) { vault.capDate = t; vault.capUsed = 0; }
+      if (vault.capUsed >= vault.dailyCap) {
+        return { text: buildOfflineFallback(prompt) + "\n\n(Daily soft cap reached — adjust in Sync & Privacy Vault if needed.)", sources: [] };
+      }
+
+      const apiKey = vault.apiKey || "";
+      const model = vault.model || "gemini-3-flash-preview";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+      const parts = [{ text: prompt }];
+      if (base64Image) parts.push({ inlineData: { mimeType, data: base64Image } });
+
+      const payload = {
+        contents: [{ role: "user", parts }],
+        systemInstruction: {
+          parts: [{ text: "You are a concise, science-backed NEET 2027 Bio-Study Coach. Give practical, structured advice using the student's anonymized Noise REP, study efficiency, syllabus, screen time, and PW lecture telemetry. Never give medical diagnoses." }]
+        }
+      };
+      if (useSearch && !base64Image) payload.tools = [{ google_search: {} }];
+
+      try {
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const cand = data.candidates?.[0];
+        const text = cand?.content?.parts?.[0]?.text;
+        if (!text) throw new Error("Empty response");
+
+        vault.capUsed++;
+        try { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); } catch (e) {}
+        document.getElementById("vaultCapUsed").textContent = vault.capUsed;
+
+        let sources = [];
+        const gm = cand?.groundingMetadata?.groundingAttributions || [];
+        sources = gm.map(a => ({ title: a.web?.title, uri: a.web?.uri })).filter(s => s.uri);
+        return { text, sources };
+      } catch (e) {
+        return { text: buildOfflineFallback(prompt), sources: [] };
+      }
+    }
+
+    function buildOfflineFallback(prompt) {
+      const tel = buildAnonymizedTelemetry();
+      let tips = [`⚡ Offline Bio-Study Coach Summary (${tel.daysToNEET2027} days to NEET 2027):`];
+      if (tel.noiseREP && tel.noiseREP.recovery < 60) {
+        tips.push(`• Your Noise REP Recovery is ${tel.noiseREP.recovery}%. Prioritize lighter NCERT Biology reading & revision today instead of heavy Physics derivations.`);
+      } else {
+        tips.push(`• Good readiness! Tackle your pending lectures (${tel.pendingLectures[0] || "Physics/Chemistry"}) in a 50/10 Deep Work block.`);
+      }
+      if (tel.dueRevisionsToday.length > 0) {
+        tips.push(`• Urgent Ebbinghaus Revisions (${tel.dueRevisionsToday.length}): ${tel.dueRevisionsToday.slice(0, 3).join(", ")}.`);
+      }
+      if (tel.screenTime && tel.screenTime.distract > 60) {
+        tips.push(`• Screen Time Alert: ${tel.screenTime.distract}m distraction logged. Keep phone in another room during PW/YouTube study blocks.`);
+      }
+      return tips.join("\n");
+    }
+
+    async function sendAiMessage(userText) {
+      const box = document.getElementById("aiChatMessages");
+      box.innerHTML += `<div class="p-3 rounded-xl bg-indigo-600 text-white ml-8">${userText}</div>`;
+      const loadingId = "load_" + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="p-3 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mr-8 animate-pulse">Thinking...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const useSearch = document.getElementById("aiWebSearchToggle").checked;
+      const fullPrompt = `Student Telemetry JSON:\n${JSON.stringify(buildAnonymizedTelemetry())}\n\nStudent Question: ${userText}`;
+      const res = await callGemini(fullPrompt, useSearch);
+
+      const el = document.getElementById(loadingId);
+      if (el) {
+        el.classList.remove("animate-pulse");
+        let html = res.text.replace(/\n/g, "<br/>");
+        if (res.sources.length) {
+          html += `<div class="mt-2 pt-2 border-t border-slate-300 dark:border-slate-700 text-[11px]"><strong>Sources:</strong> ` +
+            res.sources.slice(0, 3).map(s => `<a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="text-indigo-500 underline mr-2">${s.title || "Link"}</a>`).join("") + `</div>`;
+        }
+        el.innerHTML = html;
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById("aiChatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("aiChatInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      sendAiMessage(val);
+    });
+
+    document.querySelectorAll(".ai-chip").forEach(c => {
+      c.addEventListener("click", () => sendAiMessage(c.textContent));
+    });
+
+    document.getElementById("generateBriefingBtn").addEventListener("click", async () => {
+      const box = document.getElementById("aiBriefingBox");
+      box.textContent = "⏳ Analyzing your Noise REP scores, PW queue & Ebbinghaus revisions...";
+      const res = await callGemini(`Give a 4-bullet personalized NEET 2027 Daily Briefing based on this telemetry:\n${JSON.stringify(buildAnonymizedTelemetry())}`, false);
+      box.innerHTML = res.text.replace(/\n/g, "<br/>");
+    });
+
+    // Vision Auto-Fill for NoiseFit & Screen Time
+    function handleImageUpload(inputId, prompt, onParsed) {
+      document.getElementById(inputId).addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          showToast("📸 Analyzing screenshot with Gemini Vision...");
+          const base64 = reader.result.split(",")[1];
+          const res = await callGemini(prompt + " Return ONLY valid JSON with no markdown.", false, base64, file.type);
+          try {
+            const cleaned = res.text.replace(/```json|```/g, "").trim();
+            const obj = JSON.parse(cleaned);
+            onParsed(obj);
+            showToast("✅ Auto-filled from screenshot! Review & click Save.");
+          } catch (err) {
+            showToast("Could not auto-extract JSON. Please enter values manually.");
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    handleImageUpload("noisefitImgInput",
+      'Extract Noise REP Band scores from this screenshot as JSON: {"sleep":number,"recovery":number,"effort":number,"hours":number,"hrv":number,"rhr":number,"spo2":number}.',
+      (o) => {
+        if (o.sleep) document.getElementById("nSleep").value = o.sleep;
+        if (o.recovery) document.getElementById("nRecovery").value = o.recovery;
+        if (o.effort) document.getElementById("nEffort").value = o.effort;
+        if (o.hours) document.getElementById("nHours").value = o.hours;
+        if (o.hrv) document.getElementById("nHrv").value = o.hrv;
+        if (o.rhr) document.getElementById("nRhr").value = o.rhr;
+        if (o.spo2) document.getElementById("nSpo2").value = o.spo2;
+      }
+    );
+
+    handleImageUpload("screenImgInput",
+      'Extract phone screen time from this screenshot as JSON: {"total":number_mins,"study":number_mins,"distract":number_mins,"pickups":number,"topApp":string}.',
+      (o) => {
+        if (o.total) document.getElementById("stTotal").value = o.total;
+        if (o.study) document.getElementById("stStudy").value = o.study;
+        if (o.distract) document.getElementById("stDistract").value = o.distract;
+        if (o.pickups) document.getElementById("stPickups").value = o.pickups;
+        if (o.topApp) document.getElementById("stTopApp").value = o.topApp;
+      }
+    );
+
+    // =========================================================
+    // 11. RENDER FUNCTIONS
+    // =========================================================
+    function renderPortal() {
+      // Dock
+      document.getElementById("studyDockGrid").innerHTML = state.shortcuts.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition text-center gap-1.5">
+          <span class="text-2xl">${s.icon}</span>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate w-full">${s.name}</span>
+        </a>
+      `).join("");
+
+      // Filter Queue
+      const filter = document.getElementById("lecFilterStatus").value;
+      const list = state.lectures.filter(l => filter === "ALL" || l.status === filter);
+      const qEl = document.getElementById("lectureQueueList");
+
+      if (list.length === 0) {
+        qEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No lectures in this filter. Add a PW or YouTube link on the left!</div>`;
+      } else {
+        qEl.innerHTML = list.map(l => {
+          const isYT = l.platform === "YouTube" && extractYouTubeEmbed(l.url);
+          const isPW = l.platform === "PW Live";
+          const statusColor = l.status === "Completed" ? "bg-emerald-500/15 text-emerald-500" : (l.status === "Watching" ? "bg-amber-500/15 text-amber-500" : "bg-indigo-500/15 text-indigo-500");
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isPW ? 'bg-cyan-500/20 text-cyan-500' : (isYT ? 'bg-rose-500/20 text-rose-500' : 'bg-slate-500/20 text-slate-400')}">${l.platform}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${l.subject}</span>
+                  <span class="text-[11px] text-slate-500">${l.duration}m</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="cycleLecStatus('${l.id}')" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${statusColor}">${l.status}</button>
+                  <button onclick="deleteLec('${l.id}')" class="text-slate-400 hover:text-rose-500 text-xs px-1">🗑️</button>
+                </div>
+              </div>
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">${l.title}</div>
+              ${l.notes ? `<div class="text-xs text-slate-500 dark:text-slate-400">${l.notes}</div>` : ''}
+              ${isPW ? `<div class="text-[11px] text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1.5 rounded-lg">🔒 PW batch videos require your logged-in session &amp; block iframe embeds. Use <strong>Launch &amp; Auto-Track</strong> (opens PW app on mobile) or <strong>Split Pop-Out</strong> on laptop.</div>` : ''}
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${isYT ? `<button onclick="watchYouTubeInside('${l.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">▶ Watch Inside App</button>` : ''}
+                <button onclick="launchLectureAutoTrack('${l.id}', false)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🚀 Launch &amp; Auto-Track</button>
+                <button onclick="launchLectureAutoTrack('${l.id}', true)" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold">🪟 Split Pop-Out</button>
+                <button onclick="copyLecUrl('${l.url.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">📋 Copy</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Dashboard Quick Lectures
+      const dashQ = document.getElementById("dashboardQuickLectures");
+      dashQ.innerHTML = state.lectures.slice(0, 2).map(l => `
+        <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold text-cyan-500">${l.platform} • ${l.subject}</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${l.title}</div>
+          </div>
+          <button onclick="launchLectureAutoTrack('${l.id}', false)" class="shrink-0 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🚀 Launch</button>
+        </div>
+      `).join("");
+    }
+
+    function renderSyllabus() {
+      const search = document.getElementById("sylSearch").value.toLowerCase();
+      const cycle = ["Not Started", "In Progress", "Completed", "Revised"];
+      const badgeCls = {
+        "Not Started": "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400",
+        "In Progress": "bg-amber-500/20 text-amber-600 dark:text-amber-400",
+        "Completed": "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400",
+        "Revised": "bg-indigo-500/20 text-indigo-600 dark:text-indigo-400"
+      };
+
+      const counts = { Physics: 0, Chemistry: 0, Biology: 0 };
+      NMC_SYLLABUS.forEach(u => {
+        const st = state.syllabus[u.id] || "Not Started";
+        if (st === "Completed" || st === "Revised") counts[u.subject]++;
+      });
+      const totalDone = counts.Physics + counts.Chemistry + counts.Biology;
+      const pctAll = Math.round((totalDone / 50) * 100);
+      document.getElementById("sylOverallBadge").textContent = `${pctAll}% Done (${totalDone}/50)`;
+      document.getElementById("kpiSyllabusPct").textContent = `${pctAll}%`;
+      document.getElementById("kpiSyllabusCount").textContent = `${totalDone} / 50 units`;
+
+      const pPct = Math.round((counts.Physics / 20) * 100);
+      const cPct = Math.round((counts.Chemistry / 20) * 100);
+      const bPct = Math.round((counts.Biology / 10) * 100);
+      document.getElementById("sylPhyPct").textContent = `${pPct}%`; document.getElementById("sylPhyBar").style.width = `${pPct}%`;
+      document.getElementById("sylChemPct").textContent = `${cPct}%`; document.getElementById("sylChemBar").style.width = `${cPct}%`;
+      document.getElementById("sylBioPct").textContent = `${bPct}%`; document.getElementById("sylBioBar").style.width = `${bPct}%`;
+
+      const filtered = NMC_SYLLABUS.filter(u => (activeSylFilter === "ALL" || u.subject === activeSylFilter) && u.name.toLowerCase().includes(search));
+      document.getElementById("syllabusGrid").innerHTML = filtered.map(u => {
+        const st = state.syllabus[u.id] || "Not Started";
+        return `
+          <div class="glass-card rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold text-slate-400">${u.id} • ${u.subject}</div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${u.name}</div>
+            </div>
+            <button onclick="cycleSyllabus('${u.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${badgeCls[st]}">${st}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.cycleSyllabus = async function(id) {
+      const order = ["Not Started", "In Progress", "Completed", "Revised"];
+      const cur = state.syllabus[id] || "Not Started";
+      state.syllabus[id] = order[(order.indexOf(cur) + 1) % order.length];
+      await saveState();
+    };
+
+    document.querySelectorAll(".syl-filter").forEach(b => {
+      b.addEventListener("click", () => {
+        activeSylFilter = b.dataset.syl;
+        document.querySelectorAll(".syl-filter").forEach(x => x.className = "syl-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300");
+        b.className = "syl-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white";
+        renderSyllabus();
+      });
+    });
+    document.getElementById("sylSearch").addEventListener("input", renderSyllabus);
+
+    function renderRevisions() {
+      const t = todayStr();
+      const q = document.getElementById("revSearch").value.toLowerCase();
+      const list = Object.entries(state.topicMeta).map(([key, m]) => {
+        const days = Math.max(0, diffDays(m.lastStudied, t));
+        const iv = REVISION_DAYS[Math.min(m.stage - 1, 4)];
+        const stab = m.lowEncoding ? Math.max(0.7, iv * 0.55) : iv * 1.15;
+        const ret = Math.max(5, Math.min(100, Math.round(Math.exp(-days / stab) * 100)));
+        return { key, ...m, ret, isDue: m.nextDue <= t };
+      }).filter(x => x.topic.toLowerCase().includes(q) || x.subject.toLowerCase().includes(q))
+        .sort((a, b) => a.ret - b.ret);
+
+      const dueCount = list.filter(x => x.isDue).length;
+      document.getElementById("kpiDueRevisions").textContent = dueCount;
+      const banner = document.getElementById("dashboardUrgentBanner");
+      if (dueCount > 0) {
+        banner.classList.remove("hidden");
+        document.getElementById("dashboardUrgentText").textContent = `${dueCount} topic(s) need active recall today: ${list.filter(x => x.isDue).slice(0, 3).map(x => x.topic).join(", ")}.`;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      const grid = document.getElementById("revisionsGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-500">Log a study session to start your Ebbinghaus spaced-repetition queue!</div>`;
+      } else {
+        grid.innerHTML = list.map(m => `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-indigo-500">${m.subject} • Stage ${m.stage}/5</span>
+              <span class="${m.isDue ? 'text-rose-500' : 'text-emerald-500'}">${m.isDue ? 'Due Today' : 'Due ' + m.nextDue}</span>
+            </div>
+            <div class="font-extrabold text-sm">${m.topic}</div>
+            ${m.lowEncoding ? `<div class="text-[11px] font-bold text-amber-500">⚠️ Low Encoding Protection Active</div>` : ''}
+            <div>
+              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Memory Strength</span><span class="font-bold">${m.ret}%</span></div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full ${m.ret < 50 ? 'bg-rose-500' : (m.ret < 75 ? 'bg-amber-500' : 'bg-emerald-500')}" style="width:${m.ret}%"></div>
+              </div>
+            </div>
+            <button onclick="markTopicRevised('${m.key.replace(/'/g, "\\'")}')" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">✓ Mark Revised</button>
+          </div>
+        `).join("");
+      }
+    }
+    document.getElementById("revSearch").addEventListener("input", renderRevisions);
+
+    function renderHealthAndScreen() {
+      const t = todayStr();
+      const latest = state.noiseLogs[0];
+      if (latest) {
+        const setRing = (id, valId, score, suffix = "") => {
+          const offset = 264 - (264 * Math.min(100, Math.max(0, score)) / 100);
+          document.getElementById(id).style.strokeDashoffset = offset;
+          document.getElementById(valId).textContent = score + suffix;
+        };
+        setRing("ringSleep", "ringSleepVal", latest.sleep);
+        setRing("ringRecovery", "ringRecoveryVal", latest.recovery, "%");
+        setRing("ringEffort", "ringEffortVal", latest.effort);
+        document.getElementById("kpiNoiseReadiness").textContent = `${latest.recovery}%`;
+        document.getElementById("kpiNoiseSub").textContent = `Sleep ${latest.sleep} • Effort ${latest.effort}`;
+      }
+
+      document.getElementById("waterCount").textContent = state.water[t] || 0;
+      document.getElementById("mealsList").innerHTML = state.meals.slice(0, 6).map(m => `
+        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex justify-between">
+          <div><strong>${m.type}</strong> (${m.heaviness}): ${m.food}</div>
+          <span class="text-slate-400">${m.time}</span>
+        </div>
+      `).join("") || `<div class="text-slate-500 text-center py-3">No meals logged yet.</div>`;
+
+      // 7-day gut strip
+      const strip = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = addDays(t, -i);
+        const log = state.gutLogs.find(g => g.date === d);
+        const color = !log ? "bg-slate-200 dark:bg-slate-800 text-slate-500" : (log.status === "Normal" ? "bg-emerald-500/20 text-emerald-500" : "bg-rose-500/20 text-rose-500");
+        strip.push(`<div class="p-2 rounded-xl ${color}"><div class="text-[10px] font-bold">${d.slice(5)}</div><div class="text-xs font-extrabold">${log ? (log.status === "Normal" ? "✓" : "!") : "·"}</div></div>`);
+      }
+      document.getElementById("gutStrip").innerHTML = strip.join("");
+
+      // Screen time gauge
+      const st = state.screenLogs[0];
+      const box = document.getElementById("screenGaugeBox");
+      if (st) {
+        const ratio = st.total > 0 ? Math.round((st.distract / st.total) * 100) : 0;
+        box.innerHTML = `
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span>Distraction Ratio (${st.date}): ${ratio}% (${st.distract}m distraction / ${st.study}m study)</span>
+            <span class="${ratio > 40 ? 'text-rose-500' : 'text-emerald-500'}">Top: ${st.topApp}</span>
+          </div>
+          <div class="h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full ${ratio > 40 ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${ratio}%"></div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `<div class="text-xs text-slate-500">Log today's mobile screen time above to see your Distraction Ratio.</div>`;
+      }
+
+      // Supplements log
+      document.getElementById("suppLogList").innerHTML = state.supplements.slice(0, 8).map(s => `
+        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex justify-between">
+          <strong>${s.name}</strong><span class="text-slate-400">${s.date} • ${s.time}</span>
+        </div>
+      `).join("") || `<div class="text-slate-500 text-center py-4">No supplements logged yet.</div>`;
+    }
+
+    function renderDashboardAndRoutine() {
+      const t = todayStr();
+      const daysLeft = diffDays(t, state.targetDate);
+      document.getElementById("countdownDays").textContent = daysLeft > 0 ? `${daysLeft}d Left` : "Exam Day!";
+
+      const todaySess = state.sessions.filter(s => s.date === t);
+      const minsToday = todaySess.reduce((a, b) => a + b.actual, 0);
+      const avgEff = todaySess.length ? Math.round(todaySess.reduce((a, b) => a + b.eff, 0) / todaySess.length) : null;
+      document.getElementById("kpiStudyToday").textContent = fmtDur(minsToday);
+      document.getElementById("kpiEffToday").textContent = `Avg Eff: ${avgEff !== null ? avgEff + "%" : "--%"}`;
+
+      let wSum = 0, mSum = 0;
+      state.sessions.forEach(s => {
+        const f = FOCUS_STATES.find(x => x.id === s.focus);
+        wSum += (f ? f.score : 75) * s.actual;
+        mSum += s.actual;
+      });
+      document.getElementById("kpiFocusQuality").textContent = mSum ? `${Math.round(wSum / mSum)}%` : "--%";
+
+      // Smart Routine Generator
+      const noise = state.noiseLogs[0];
+      const heavyMeal = state.meals.some(m => m.date === t && m.heaviness === "Heavy");
+      const constip = state.gutLogs.some(g => g.date === t && g.status.includes("Constipation"));
+      const due = Object.values(state.topicMeta).filter(m => m.nextDue <= t);
+      const blocks = [
+        { time: noise ? noise.wake : "06:30", title: "Morning Prime Block (High Cognitive Load)", desc: noise && noise.recovery < 60 ? "Recovery is low — do NCERT Biology reading & flashcards instead of tough numericals." : "High readiness — tackle Physics / Physical Chemistry or your saved PW Lecture." },
+        { time: "11:00", title: "Ebbinghaus Active Recall Block", desc: due.length ? `Revise ${due.length} due topic(s): ${due.slice(0, 2).map(x => x.topic).join(", ")}.` : "All caught up! Practice 45 NEET PYQs." },
+        { time: "15:00", title: "Afternoon Block", desc: heavyMeal ? "Heavy meal logged — take a 15-min walk + light diagram/formula revision to beat slump." : "Watch 1 saved PW/YouTube lecture with Auto-Track enabled." },
+        { time: "21:00", title: "Wind-Down & Gut/Sleep Prep", desc: constip ? "Constipation logged — hydrate well, avoid late caffeine & aim for 7.5h sleep." : "Quick 15-min NCERT highlights review, no screens 30m before sleep." }
+      ];
+      document.getElementById("smartRoutineList").innerHTML = blocks.map(b => `
+        <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex gap-3">
+          <span class="text-xs font-extrabold text-indigo-500 shrink-0 mt-0.5">${b.time}</span>
+          <div><div class="text-xs font-bold text-slate-900 dark:text-white">${b.title}</div><div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${b.desc}</div></div>
+        </div>
+      `).join("");
+
+      // Study History Table
+      document.getElementById("studyCountBadge").textContent = `${state.sessions.length} logged`;
+      document.getElementById("studyHistoryBody").innerHTML = state.sessions.slice(0, 15).map(s => `
+        <tr class="hover:bg-slate-100/50 dark:hover:bg-slate-800/40">
+          <td class="p-3 text-slate-500">${s.date}</td>
+          <td class="p-3"><span class="font-bold text-indigo-500">${s.subject}</span> • ${s.topic}</td>
+          <td class="p-3 font-bold">${fmtDur(s.actual)} / ${fmtDur(s.aimed)}</td>
+          <td class="p-3 font-extrabold ${s.eff >= 80 ? 'text-emerald-500' : (s.eff < 60 ? 'text-rose-500' : 'text-amber-500')}">${s.eff}%</td>
+          <td class="p-3">${s.focus}</td>
+          <td class="p-3 text-right"><button onclick="deleteSession('${s.id}')" class="text-rose-500 font-bold">✕</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="p-5 text-center text-slate-500">No study sessions logged yet.</td></tr>`;
+    }
+
+    function renderCharts() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const tc = isDark ? "#cbd5e1" : "#475569";
+      const gc = isDark ? "rgba(148,163,184,0.12)" : "rgba(148,163,184,0.2)";
+
+      // Correlation Cards
+      document.getElementById("correlationCards").innerHTML = `
+        <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><div class="text-xs font-bold text-indigo-500">📈 Efficiency Insight</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sessions logged with 100% Deep Focus average higher retention and fewer Ebbinghaus resets.</p></div>
+        <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><div class="text-xs font-bold text-emerald-500">⌚ Noise REP Link</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Keeping Recovery above 70% directly supports 50/10 Deep Work Physics sessions.</p></div>
+        <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><div class="text-xs font-bold text-amber-500">📱 Detox Tip</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Launching PW &amp; YouTube from the Study Portal with Auto-Track reduces mindless switching.</p></div>
+      `;
+
+      // 1. Trend
+      const last7 = state.sessions.slice(0, 7).reverse();
+      if (charts.trend) charts.trend.destroy();
+      charts.trend = new Chart(document.getElementById("chartTrend"), {
+        type: "line",
+        data: {
+          labels: last7.map(s => s.topic.slice(0, 12)),
+          datasets: [{ label: "Efficiency %", data: last7.map(s => s.eff), borderColor: "#6366f1", backgroundColor: "rgba(99,102,241,0.15)", fill: true, tension: 0.35 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { color: tc }, grid: { color: gc } }, x: { ticks: { color: tc }, grid: { display: false } } }, plugins: { legend: { labels: { color: tc } } } }
+      });
+
+      // 2. Subject
+      const sMap = { Physics: 0, Chemistry: 0, Biology: 0 };
+      state.sessions.forEach(s => sMap[s.subject] = (sMap[s.subject] || 0) + s.actual / 60);
+      if (charts.subj) charts.subj.destroy();
+      charts.subj = new Chart(document.getElementById("chartSubject"), {
+        type: "bar",
+        data: { labels: Object.keys(sMap), datasets: [{ label: "Hours", data: Object.values(sMap).map(v => +v.toFixed(1)), backgroundColor: ["#3b82f6", "#a855f7", "#10b981"], borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: tc }, grid: { color: gc } }, x: { ticks: { color: tc }, grid: { display: false } } } }
+      });
+
+      // 3. Recovery vs Efficiency
+      const nLast = state.noiseLogs.slice(0, 7).reverse();
+      if (charts.rec) charts.rec.destroy();
+      charts.rec = new Chart(document.getElementById("chartRecovery"), {
+        type: "bar",
+        data: {
+          labels: nLast.map(n => n.date.slice(5)),
+          datasets: [
+            { label: "Recovery %", data: nLast.map(n => n.recovery), backgroundColor: "#10b981", borderRadius: 6 },
+            { label: "Sleep Score", data: nLast.map(n => n.sleep), backgroundColor: "#6366f1", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { color: tc }, grid: { color: gc } }, x: { ticks: { color: tc }, grid: { display: false } } }, plugins: { legend: { labels: { color: tc } } } }
+      });
+
+      // 4. Focus Breakdown
+      const fMap = {};
+      FOCUS_STATES.forEach(f => fMap[f.id] = 0);
+      state.sessions.forEach(s => fMap[s.focus] = (fMap[s.focus] || 0) + s.actual);
+      if (charts.foc) charts.foc.destroy();
+      charts.foc = new Chart(document.getElementById("chartFocus"), {
+        type: "doughnut",
+        data: { labels: Object.keys(fMap), datasets: [{ data: Object.values(fMap), backgroundColor: ["#10b981", "#3b82f6", "#f59e0b", "#f43f5e", "#a855f7"], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { color: tc, boxWidth: 10, font: { size: 10 } } } } }
+      });
+    }
+
+    function renderStudyControls() {
+      document.getElementById("focusCardsGrid").innerHTML = FOCUS_STATES.map((f, i) => `
+        <button type="button" data-f="${f.id}" class="fcard p-2 rounded-xl border text-xs font-bold transition ${document.getElementById("studyFocus").value === f.id ? 'border-indigo-500 bg-indigo-500/15 text-indigo-500' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'}">
+          ${f.emoji} ${f.id}
+        </button>
+      `).join("");
+      document.querySelectorAll(".fcard").forEach(b => b.addEventListener("click", () => {
+        document.getElementById("studyFocus").value = b.dataset.f;
+        renderStudyControls();
+      }));
+
+      document.getElementById("studyFactorsGrid").innerHTML = FACTORS.map(fac => `
+        <button type="button" data-fac="${fac}" class="fac-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${selectedFactors.has(fac) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${fac}</button>
+      `).join("");
+      document.querySelectorAll(".fac-btn").forEach(b => b.addEventListener("click", () => {
+        if (selectedFactors.has(b.dataset.fac)) selectedFactors.delete(b.dataset.fac);
+        else selectedFactors.add(b.dataset.fac);
+        renderStudyControls();
+      }));
+    }
+
+    function renderAll() {
+      renderDashboardAndRoutine();
+      renderPortal();
+      renderSyllabus();
+      renderRevisions();
+      renderHealthAndScreen();
+    }
+
+    // =========================================================
+    // 12. VAULT, TARGET DATE, SAMPLE DATA & EXPORT/IMPORT
+    // =========================================================
+    document.getElementById("editTargetDateBtn").addEventListener("click", () => {
+      document.getElementById("targetDateInput").value = state.targetDate;
+      document.getElementById("dateModal").classList.remove("hidden");
+    });
+    document.getElementById("saveTargetDateBtn").addEventListener("click", async () => {
+      const v = document.getElementById("targetDateInput").value;
+      if (v) { state.targetDate = v; closeModal("dateModal"); await saveState(); showToast("Target date updated!"); }
+    });
+
+    document.getElementById("saveAiVaultBtn").addEventListener("click", () => {
+      vault.apiKey = document.getElementById("vaultApiKey").value.trim();
+      vault.model = document.getElementById("vaultAiModel").value;
+      vault.dailyCap = parseInt(document.getElementById("vaultAiCap").value, 10) || 20;
+      localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+      showToast("🔑 AI settings saved locally!");
+    });
+
+    document.getElementById("saveFbVaultBtn").addEventListener("click", () => {
+      const raw = document.getElementById("vaultFbConfig").value.trim();
+      try {
+        if (raw) JSON.parse(raw);
+        vault.fbConfig = raw;
+        localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+        showToast("☁️ Firebase config saved! Reloading sync...");
+        initFirebase();
+      } catch (e) { showToast("Invalid JSON format for Firebase config."); }
+    });
+
+    document.getElementById("copyFbRulesBtn").addEventListener("click", () => {
+      copyText(`rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /artifacts/{appId}/users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n  }\n}`);
+      showToast("📋 Firestore Security Rules copied!");
+    });
+
+    document.getElementById("loadSampleBtn").addEventListener("click", async () => {
+      const t = todayStr(), d1 = addDays(t, -1), d3 = addDays(t, -3);
+      state.sessions = [
+        { id: "sm1", subject: "Physics", topic: "Electrostatics & Gauss Law", aimed: 90, actual: 75, eff: 83, focus: "100% Deep Focus", factors: ["Quiet Room"], date: t, lecUrl: USER_PW_LECTURE.url },
+        { id: "sm2", subject: "Biology", topic: "Human Reproduction", aimed: 60, actual: 45, eff: 55, focus: "Sleepy", factors: ["Post-Meal Slump"], date: d1, lecUrl: "" },
+        { id: "sm3", subject: "Chemistry", topic: "Chemical Thermodynamics", aimed: 60, actual: 60, eff: 92, focus: "100% Deep Focus", factors: ["Well Rested"], date: d3, lecUrl: "" }
+      ];
+      state.topicMeta = {
+        "Physics::Electrostatics & Gauss Law": { subject: "Physics", topic: "Electrostatics & Gauss Law", stage: 1, lastStudied: t, nextDue: addDays(t, 1), lowEncoding: false },
+        "Biology::Human Reproduction": { subject: "Biology", topic: "Human Reproduction", stage: 1, lastStudied: d1, nextDue: t, lowEncoding: true },
+        "Chemistry::Chemical Thermodynamics": { subject: "Chemistry", topic: "Chemical Thermodynamics", stage: 2, lastStudied: d3, nextDue: t, lowEncoding: false }
+      };
+      state.syllabus = { P01: "Completed", P02: "Revised", P11: "In Progress", C01: "Completed", C04: "Completed", B01: "Revised", B05: "In Progress", B06: "Completed" };
+      state.noiseLogs = [
+        { date: t, sleep: 82, recovery: 78, effort: 65, hours: 7.4, hrv: 61, rhr: 60, spo2: 98, wake: "06:15" },
+        { date: d1, sleep: 64, recovery: 52, effort: 70, hours: 5.8, hrv: 45, rhr: 66, spo2: 97, wake: "07:00" }
+      ];
+      state.screenLogs = [{ date: t, total: 210, study: 155, distract: 55, pickups: 38, topApp: "Instagram" }];
+      state.gutLogs = [{ date: t, status: "Normal", notes: "Good hydration" }];
+      await saveState();
+      showToast("✨ Sample NEET 2027 data loaded!");
+      switchTab("today");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `neet-2027-bio-os-${todayStr()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast("⬇️ Backup JSON downloaded!");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          state = { ...state, ...JSON.parse(r.result) };
+          await saveState();
+          showToast("⬆️ Backup imported!");
+        } catch (err) { showToast("Invalid JSON file."); }
+      };
+      r.readAsText(f);
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      openConfirm("Clear All Data?", "Reset all study logs, health logs & syllabus progress?", async () => {
+        state = {
+          targetDate: "2027-05-02", shortcuts: [...DEFAULT_SHORTCUTS], lectures: [USER_PW_LECTURE],
+          sessions: [], topicMeta: {}, syllabus: {}, noiseLogs: [], meals: [], water: {}, gutLogs: [], screenLogs: [], supplements: []
+        };
+        await saveState();
+        showToast("Data cleared.");
+      });
+    });
+
+    // =========================================================
+    // 13. INIT ON LOAD
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadLocal();
+      document.getElementById("studyDate").value = todayStr();
+      document.getElementById("suppTime").value = new Date().toTimeString().slice(0, 5);
+      document.getElementById("vaultApiKey").value = vault.apiKey || "";
+      document.getElementById("vaultAiModel").value = vault.model || "gemini-3-flash-preview";
+      document.getElementById("vaultAiCap").value = vault.dailyCap || 20;
+      document.getElementById("vaultCapUsed").textContent = vault.capDate === todayStr() ? vault.capUsed : 0;
+      document.getElementById("vaultFbConfig").value = vault.fbConfig || "";
+
+      // Populate syllabus unit dropdown in Study Portal
+      const uSel = document.getElementById("lecUnit");
+      NMC_SYLLABUS.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u.id; opt.textContent = `${u.id}: ${u.name}`;
+        uSel.appendChild(opt);
+      });
+
+      renderStudyControls();
+      resetTimer();
+      renderAll();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
