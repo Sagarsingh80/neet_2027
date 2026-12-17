@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NEET 2027 OS" />
-  <title>NEET 2027 Bio-Study OS — Study Portal, Syllabus &amp; Noise REP Edition</title>
+  <title>NEET 2027 Bio-Study OS — Study Portal, Syllabus &amp; Health Tracker Edition</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,7 +55,7 @@
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-20 lg:pb-0">
 
   <!-- ========================================================= -->
-  <!-- PERSISTENT ACTIVE LECTURE TRACKER BAR (FLOATING)          -->
+  <!-- PERSISTENT ACTIVE LECTURE / APP TRACKER BAR (FLOATING)    -->
   <!-- ========================================================= -->
   <div id="activeLectureBar" class="hidden fixed top-0 left-0 right-0 z-50 bg-indigo-600 text-white shadow-lg border-b border-indigo-500">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -166,7 +166,7 @@
               <span class="theme-icon">☀️</span>
             </button>
 
-            <!-- Mobile More Menu / Vault Shortcut -->
+            <!-- Mobile Vault Shortcut -->
             <button onclick="switchTab('vault')" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm" title="Sync & Privacy Vault">
               ⚙️
             </button>
@@ -290,16 +290,16 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 2: STUDY PORTAL & LECTURE LAUNCHER (NEW FEATURE)      -->
+        <!-- TAB 2: STUDY PORTAL & LECTURE LAUNCHER                    -->
         <!-- ========================================================= -->
         <section id="tab-portal" class="tab-panel hidden space-y-5">
 
-          <!-- Quick-Launch Study Apps & Websites Dock -->
+          <!-- Quick-Launch Study Apps & Websites Dock (Auto-Stopwatch Enabled) -->
           <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🚀 Quick-Launch Study Apps &amp; Websites</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Opens directly in a new tab or your native mobile app (PW, YouTube, Drive)</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Clicking any app opens it in a new tab &amp; automatically starts the floating stopwatch bar.</p>
               </div>
               <button id="openAddShortcutBtn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
                 + Add Shortcut
@@ -310,7 +310,7 @@
             </div>
           </div>
 
-          <!-- Embedded YouTube Theater Player (Shown when a YouTube link is launched inside app) -->
+          <!-- Embedded YouTube Theater Player -->
           <div id="ytTheaterContainer" class="hidden glass-card rounded-2xl border border-rose-300 dark:border-rose-900/70 p-4 sm:p-5 shadow-md space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -381,7 +381,7 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Syllabus Unit (Opt)</label>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Syllabus Unit (Filtered)</label>
                     <select id="lecUnit" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none">
                       <option value="">-- None --</option>
                     </select>
@@ -424,7 +424,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: STUDY & EFFICIENCY TRACKER                         -->
+        <!-- TAB 3: STUDY & EFFICIENCY TRACKER + NEET QUESTION SCORING -->
         <!-- ========================================================= -->
         <section id="tab-study" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -457,8 +457,8 @@
             </div>
 
             <!-- Study & Aimed-vs-Actual Efficiency Logger -->
-            <div class="lg:col-span-2 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-              <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-4">📝 Log Study Session &amp; Efficiency</h2>
+            <div class="lg:col-span-2 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">📝 Log Study Session &amp; Efficiency</h2>
               <form id="studyForm" class="space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -470,9 +470,51 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Topic / Chapter *</label>
-                    <input type="text" id="studyTopic" required placeholder="e.g., Electrostatics, Human Reproduction" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Chapter / Syllabus Unit *</label>
+                    <select id="studyUnit" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                      <!-- Filtered dynamically by Subject -->
+                    </select>
                   </div>
+                </div>
+
+                <!-- Optional Sub-topic / Custom Topic + Activity Type -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Sub-topic / Specific Notes <span id="subtopicReqHint" class="text-slate-400">(Optional)</span></label>
+                    <input type="text" id="studySubtopic" placeholder="e.g., Gauss Law numericals or Custom topic name" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Study Activity Type *</label>
+                    <select id="studyActivity" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                      <option value="Attended Lecture">🎬 Attended Lecture</option>
+                      <option value="Solved Modules">📘 Solved Modules</option>
+                      <option value="Practiced Questions (MCQs)">✍️ Practiced Questions (MCQs)</option>
+                      <option value="Revision">🧠 Revision</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Question Session Metrics Box (Shown for MCQs / Modules) -->
+                <div id="questionMetricsBox" class="hidden p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">📊 NEET Question Practice Scoring (+4 / -1 / 0)</span>
+                    <span id="qLivePreview" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">Unattempted: 0</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Questions</label>
+                      <input type="number" id="qTotal" min="0" max="500" placeholder="e.g. 45" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Correct (+4)</label>
+                      <input type="number" id="qCorrect" min="0" max="500" placeholder="e.g. 38" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-rose-600 dark:text-rose-400 mb-1">Wrong (-1)</label>
+                      <input type="number" id="qWrong" min="0" max="500" placeholder="e.g. 4" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs outline-none" />
+                    </div>
+                  </div>
+                  <div id="qValidationError" class="hidden text-xs font-bold text-rose-500">⚠️ Correct + Wrong cannot exceed Total Questions.</div>
                 </div>
 
                 <!-- Aimed vs Actual Efficiency -->
@@ -519,6 +561,36 @@
                   💾 Save Study Session &amp; Schedule Spaced Revision
                 </button>
               </form>
+
+              <!-- Question Session Summary Card (Displayed immediately after saving a question session) -->
+              <div id="questionSummaryCard" class="hidden rounded-2xl border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/30 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🎯 Question Session Summary</div>
+                    <div id="qSumHeader" class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">Physics • Electrostatics</div>
+                  </div>
+                  <button onclick="document.getElementById('questionSummaryCard').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-slate-600">✕</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                    <div class="text-[11px] font-semibold text-slate-500">NEET Score</div>
+                    <div id="qSumScore" class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">0 / 0</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                    <div class="text-[11px] font-semibold text-slate-500">Accuracy</div>
+                    <div id="qSumAcc" class="text-lg font-extrabold text-emerald-500">0%</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                    <div class="text-[11px] font-semibold text-slate-500">Attempt Rate</div>
+                    <div id="qSumAttempt" class="text-lg font-extrabold text-amber-500">0%</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                    <div class="text-[11px] font-semibold text-slate-500">Next Revision</div>
+                    <div id="qSumRev" class="text-sm font-extrabold text-rose-500 mt-1">Tomorrow</div>
+                  </div>
+                </div>
+                <div id="qSumPills" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+              </div>
             </div>
           </div>
 
@@ -533,7 +605,8 @@
                 <thead class="bg-slate-100 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400">
                   <tr>
                     <th class="p-3">Date</th>
-                    <th class="p-3">Subject &amp; Topic</th>
+                    <th class="p-3">Subject &amp; Chapter</th>
+                    <th class="p-3">Activity &amp; Score</th>
                     <th class="p-3">Time</th>
                     <th class="p-3">Efficiency</th>
                     <th class="p-3">Focus</th>
@@ -595,7 +668,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🧠 Ebbinghaus Spaced Repetition &amp; Master Topics</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Intervals: Day 1 → Day 3 → Day 7 → Day 15 → Day 30. Sleepy/Low-Efficiency sessions trigger Low Encoding Protection.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Intervals: Day 1 → Day 3 → Day 7 → Day 15 → Day 30. Low focus, low efficiency (&lt;60%), or low MCQ accuracy (&lt;60%) triggers Low Encoding Protection.</p>
               </div>
               <input type="text" id="revSearch" placeholder="Filter topics..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
             </div>
@@ -604,7 +677,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 6: NOISE REP BAND HEALTH, MEALS & GUT TRACKER         -->
+        <!-- TAB 6: HEALTH TRACKER (NOISE REP, MEALS & GUT HEALTH)     -->
         <!-- ========================================================= -->
         <section id="tab-health" class="tab-panel hidden space-y-5">
 
@@ -612,7 +685,7 @@
           <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">⌚ Noise REP Band — Readiness Dashboard</h2>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">⌚ Health Tracker — Noise REP Readiness</h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Track Sleep, Recovery, Effort &amp; biometrics or auto-fill from a NoiseFit screenshot</p>
               </div>
               <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition">
@@ -671,9 +744,9 @@
             </form>
           </div>
 
-          <!-- Meals, Hydration & Gut / Constipation -->
+          <!-- Meals, Hydration & Gut Health -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Meals & Water -->
+            <!-- Meals & Water (With Meal Time Picker) -->
             <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🍽️ Meals &amp; Hydration</h3>
@@ -682,22 +755,23 @@
                   <button id="addWaterBtn" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-xs font-bold">+1</button>
                 </div>
               </div>
-              <form id="mealForm" class="grid grid-cols-2 gap-2">
-                <select id="mealType" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <form id="mealForm" class="grid grid-cols-3 gap-2">
+                <select id="mealType" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
                   <option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option>
                 </select>
-                <select id="mealHeaviness" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
-                  <option value="Light">Light Portion</option><option value="Moderate">Moderate</option><option value="Heavy">Heavy (Slump Risk)</option>
+                <input type="time" id="mealTime" required class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" title="Time of meal" />
+                <select id="mealHeaviness" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                  <option value="Light">Light Portion</option><option value="Moderate">Moderate</option><option value="Heavy">Heavy (Slump)</option>
                 </select>
-                <input type="text" id="mealFood" required placeholder="What did you eat? (e.g., Dal, rice, curd)" class="col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
-                <button type="submit" class="col-span-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Log Meal</button>
+                <input type="text" id="mealFood" required placeholder="What did you eat? (e.g., Dal, rice, curd)" class="col-span-3 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+                <button type="submit" class="col-span-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Log Meal</button>
               </form>
               <div id="mealsList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
             </div>
 
-            <!-- Constipation & Gut Regularity -->
+            <!-- Gut Health (Renamed & Expanded to 6 Options) -->
             <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🩺 Constipation &amp; Gut Regularity</h3>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🩺 Gut Health</h3>
               <div id="gutStrip" class="grid grid-cols-7 gap-1.5 text-center"></div>
               <form id="gutForm" class="space-y-2.5">
                 <select id="gutStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
@@ -705,9 +779,11 @@
                   <option value="Mild Constipation">Mild Constipation</option>
                   <option value="Severe Constipation">Severe Constipation</option>
                   <option value="Bloated / Acidity">Bloated / Acidity</option>
+                  <option value="Loose Stool">Loose Stool</option>
+                  <option value="No Stool Today">No Stool Today</option>
                 </select>
                 <input type="text" id="gutNotes" placeholder="Notes (e.g., low fiber yesterday, felt sluggish)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
-                <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">💾 Log Today's Gut Status</button>
+                <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">💾 Log Today's Gut Health</button>
               </form>
             </div>
           </div>
@@ -745,29 +821,53 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 8: SUPPLEMENTS & TIMING ADVISOR                       -->
+        <!-- TAB 8: SUPPLEMENTS & GEMINI TIMING ADVISOR                -->
         <!-- ========================================================= -->
         <section id="tab-supplements" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Interactive Checker -->
+            <!-- Interactive Gemini-First Checker -->
             <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">💊 "Should I Take This Now?" Advisor</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Checks sleep-cycle disruption, study alertness &amp; recent constipation logs.</p>
-              <div class="grid grid-cols-2 gap-2">
-                <select id="suppName" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
-                  <option value="Caffeine / Coffee">Caffeine / Coffee</option>
-                  <option value="Vitamin B-Complex">Vitamin B-Complex</option>
-                  <option value="Vitamin D3">Vitamin D3</option>
-                  <option value="Iron Supplement">Iron Supplement</option>
-                  <option value="Magnesium Glycinate">Magnesium Glycinate</option>
-                  <option value="Omega-3 Fish Oil">Omega-3 Fish Oil</option>
-                  <option value="Ashwagandha">Ashwagandha</option>
-                </select>
-                <input type="time" id="suppTime" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">💊 "Should I Take This Now?" Advisor</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Asks Gemini AI directly using your supplement, dose, time, sleep, meals &amp; gut health.</p>
               </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Supplement / Drink</label>
+                  <select id="suppName" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none">
+                    <option value="Coffee">Coffee</option>
+                    <option value="Caffeine (Pill / Energy Drink / Pre-workout)">Caffeine (Pill / Energy Drink / Pre-workout)</option>
+                    <option value="Vitamin B-Complex">Vitamin B-Complex</option>
+                    <option value="Vitamin D3">Vitamin D3</option>
+                    <option value="Iron Supplement">Iron Supplement</option>
+                    <option value="Magnesium Glycinate">Magnesium Glycinate</option>
+                    <option value="Omega-3 Fish Oil">Omega-3 Fish Oil</option>
+                    <option value="Ashwagandha">Ashwagandha</option>
+                    <option value="Other (Enter Manually)">Other (Enter Manually)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Time</label>
+                  <input type="time" id="suppTime" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+                </div>
+              </div>
+
+              <!-- Custom Supplement Name (shown when "Other (Enter Manually)" is selected) -->
+              <div id="suppCustomWrap" class="hidden">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Enter Supplement Name *</label>
+                <input type="text" id="suppCustomName" placeholder="e.g., L-Theanine, Creatine, Zinc, Green Tea..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+
+              <!-- Amount / Dosage -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Amount / Dose Consumed</label>
+                <input type="text" id="suppAmount" placeholder="Amount / Dose (e.g., 1 cup, 200 mg, 1 tablet)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+
               <div class="flex gap-2">
-                <button id="checkSuppBtn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🔍 Check Safety &amp; Timing</button>
-                <button id="logSuppBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Log Taken</button>
+                <button id="checkSuppBtn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">🔍 Check Safety &amp; Timing</button>
+                <button id="logSuppBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">+ Log Taken</button>
               </div>
               <div id="suppVerdictBox" class="hidden p-4 rounded-xl text-xs leading-relaxed border"></div>
             </div>
@@ -775,7 +875,7 @@
             <!-- Supplement Log -->
             <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
               <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Supplement Log</h3>
-              <div id="suppLogList" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+              <div id="suppLogList" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
             </div>
           </div>
         </section>
@@ -788,7 +888,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🤖 Bio-Study AI Coach</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Reads your Noise REP scores, PW queue, syllabus, screen time &amp; optional Live Web Search.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Reads all your Health Tracker, Meals, Gut Health, Supplements, Screen Time, Syllabus &amp; Study Scores.</p>
               </div>
               <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">
                 <input type="checkbox" id="aiWebSearchToggle" checked class="accent-indigo-600" />
@@ -809,7 +909,7 @@
             <!-- Chat Messages -->
             <div id="aiChatMessages" class="h-80 overflow-y-auto space-y-3 p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
               <div class="p-3 rounded-xl bg-indigo-600/10 border border-indigo-500/20 text-slate-800 dark:text-slate-200">
-                <strong>AI Coach:</strong> Ready! Ask me about your NEET 2027 study plan, Noise REP recovery, PW lecture schedule, or toggle Live Google Web Search for latest NTA/NMC updates.
+                <strong>AI Coach:</strong> Ready! Ask me about your NEET 2027 study plan, Noise REP recovery, PW lecture schedule, meals, gut health, or toggle Live Google Web Search for latest NTA/NMC updates.
               </div>
             </div>
 
@@ -861,7 +961,7 @@
             <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🔑 BYO Free Google AI Studio Key</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">Stored only on your device. Works completely free without any paid subscription.</p>
-              <input type="password" id="vaultApiKey" placeholder="Paste your Gemini API Key (optional inside preview)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+              <input type="password" id="vaultApiKey" placeholder="Paste your Gemini API Key" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-500 mb-1">Model</label>
@@ -881,11 +981,34 @@
             <!-- BYO Free Firebase Cloud Sync -->
             <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white">☁️ BYO Free Firebase Cloud Sync</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Paste your Firebase Web Config JSON to sync across phone &amp; laptop privately.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Paste your Firebase Web Config JSON, then sign in with the same Email &amp; Password on every device.</p>
               <textarea id="vaultFbConfig" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono outline-none"></textarea>
               <div class="flex flex-wrap gap-2">
-                <button id="saveFbVaultBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">🔗 Connect Firebase</button>
+                <button id="saveFbVaultBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">🔗 Save &amp; Connect Firebase</button>
                 <button id="copyFbRulesBtn" class="px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">📋 Copy Security Rules</button>
+              </div>
+
+              <!-- Email & Password Cloud Sync Login -->
+              <div id="fbAuthBox" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div id="fbAuthLoggedOut" class="space-y-2">
+                  <div class="text-xs font-bold text-slate-700 dark:text-slate-200">🔐 Sign In to Sync Across Devices</div>
+                  <input type="email" id="fbEmail" placeholder="Your Email (e.g., you@gmail.com)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+                  <input type="password" id="fbPassword" placeholder="Password (min 6 characters)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+                  <div class="flex gap-2">
+                    <button id="fbSignInBtn" type="button" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Sign In</button>
+                    <button id="fbSignUpBtn" type="button" class="flex-1 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold">Create Account</button>
+                  </div>
+                </div>
+
+                <div id="fbAuthLoggedIn" class="hidden space-y-2">
+                  <div class="text-xs font-bold text-emerald-500">✅ Signed in as: <span id="fbUserEmail" class="text-slate-800 dark:text-white"></span></div>
+                  <div class="flex gap-2">
+                    <button id="fbSyncNowBtn" type="button" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">↻ Sync Now</button>
+                    <button id="fbSignOutBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600/15 text-rose-500 hover:bg-rose-600/25 text-xs font-bold">Sign Out</button>
+                  </div>
+                </div>
+
+                <div id="fbAuthError" class="hidden text-xs font-semibold text-rose-500 bg-rose-500/10 px-3 py-2 rounded-xl"></div>
               </div>
             </div>
           </div>
@@ -983,14 +1106,15 @@
   <!-- APPLICATION JAVASCRIPT                                    -->
   <!-- ========================================================= -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================
     // 1. CONSTANTS & OFFICIAL 50-UNIT NMC NEET SYLLABUS
     // =========================================================
     const REVISION_DAYS = [1, 3, 7, 15, 30];
+    const NOT_CONNECTED_MSG = "⚠️ Not connected to Gemini. Please add your Gemini API key in ⚙️ Sync & Privacy Vault and check your internet connection.";
 
     const NMC_SYLLABUS = [
       // Physics (20 Units)
@@ -1079,7 +1203,7 @@
     const FACTORS = [
       "Well Rested", "Quiet Room", "High Motivation",
       "Lack of Sleep", "Post-Meal Slump", "Phone Distraction",
-      "Constipation / Discomfort", "Noise", "Headache"
+      "Gut Discomfort", "Noise", "Headache"
     ];
 
     // =========================================================
@@ -1094,13 +1218,13 @@
       lectures: [USER_PW_LECTURE],
       sessions: [],
       topicMeta: {},
-      syllabus: {}, // id -> "Not Started" | "In Progress" | "Completed" | "Revised"
+      syllabus: {}, // unitId -> "Not Started" | "In Progress" | "Completed" | "Revised"
       noiseLogs: [], // { date, sleep, recovery, effort, hours, hrv, rhr, spo2, wake }
       meals: [], // { id, date, type, heaviness, food, time }
       water: {}, // date -> count
       gutLogs: [], // { date, status, notes }
       screenLogs: [], // { date, total, study, distract, pickups, topApp }
-      supplements: [] // { id, date, time, name }
+      supplements: [] // { id, date, time, name, amount }
     };
 
     let vault = {
@@ -1119,6 +1243,7 @@
 
     // Firebase runtime
     let db = null, auth = null, currentUser = null;
+    let unsubAuth = null, unsubSnapshot = null;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'neet-2027-os';
 
     // =========================================================
@@ -1127,6 +1252,10 @@
     function todayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function nowTimeStr() {
+      return new Date().toTimeString().slice(0, 5);
     }
 
     function addDays(dateStr, days) {
@@ -1204,8 +1333,53 @@
       return null;
     }
 
+    // Auto-switch a syllabus unit from "Not Started" -> "In Progress" without overwriting Completed/Revised
+    function markUnitInProgressIfNotStarted(unitId) {
+      if (!unitId || unitId === "__CUSTOM__") return false;
+      const cur = state.syllabus[unitId];
+      if (!cur || cur === "Not Started") {
+        state.syllabus[unitId] = "In Progress";
+        return true;
+      }
+      return false;
+    }
+
+    // Populate Subject-Filtered Syllabus Dropdowns
+    function populateFilteredUnitDropdown(selectId, subject, includeCustom = false, emptyLabel = "-- None --") {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const prevVal = sel.value;
+      const units = NMC_SYLLABUS.filter(u => u.subject === subject);
+      sel.innerHTML = "";
+
+      if (!includeCustom) {
+        const optNone = document.createElement("option");
+        optNone.value = "";
+        optNone.textContent = emptyLabel;
+        sel.appendChild(optNone);
+      }
+
+      units.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u.id;
+        opt.textContent = `${u.id}: ${u.name}`;
+        sel.appendChild(opt);
+      });
+
+      if (includeCustom) {
+        const optCustom = document.createElement("option");
+        optCustom.value = "__CUSTOM__";
+        optCustom.textContent = "✏️ Custom / Other Topic";
+        sel.appendChild(optCustom);
+      }
+
+      if ([...sel.options].some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
     // =========================================================
-    // 4. PERSISTENCE (LOCAL + FIREBASE FIRESTORE)
+    // 4. PERSISTENCE (LOCAL + EMAIL/PASSWORD FIREBASE SYNC)
     // =========================================================
     function loadLocal() {
       try {
@@ -1243,7 +1417,19 @@
       if (lbl) lbl.textContent = text;
     }
 
+    function showFbError(msg) {
+      const el = document.getElementById("fbAuthError");
+      if (!el) return;
+      if (msg) { el.textContent = msg; el.classList.remove("hidden"); }
+      else { el.textContent = ""; el.classList.add("hidden"); }
+    }
+
     async function initFirebase() {
+      showFbError("");
+      if (unsubAuth) { unsubAuth(); unsubAuth = null; }
+      if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+
+      const authBox = document.getElementById("fbAuthBox");
       try {
         let cfg = null;
         if (vault.fbConfig) {
@@ -1251,34 +1437,101 @@
         } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
           cfg = JSON.parse(__firebase_config);
         }
-        if (!cfg) { setSyncUI("Local Mode", "amber"); return; }
+        if (!cfg) {
+          if (authBox) authBox.classList.add("hidden");
+          setSyncUI("Local Mode", "amber");
+          return;
+        }
+
+        if (getApps().length > 0) {
+          await Promise.all(getApps().map(a => deleteApp(a)));
+        }
 
         const app = initializeApp(cfg);
         db = getFirestore(app);
         auth = getAuth(app);
+        if (authBox) authBox.classList.remove("hidden");
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !vault.fbConfig) {
-          currentUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
-        } else {
-          currentUser = (await signInAnonymously(auth)).user;
-        }
+        unsubAuth = onAuthStateChanged(auth, (user) => {
+          if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+          currentUser = user;
 
-        if (currentUser) {
-          setSyncUI("Cloud Synced", "emerald");
-          const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'neetBioOS', 'state');
-          onSnapshot(ref, (snap) => {
-            if (snap.exists() && snap.data().json) {
-              const remote = JSON.parse(snap.data().json);
-              state = { ...state, ...remote };
-              try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
-              renderAll();
-            }
-          }, () => setSyncUI("Local Mode", "amber"));
-        }
+          const loggedOutEl = document.getElementById("fbAuthLoggedOut");
+          const loggedInEl = document.getElementById("fbAuthLoggedIn");
+
+          if (user) {
+            if (loggedOutEl) loggedOutEl.classList.add("hidden");
+            if (loggedInEl) loggedInEl.classList.remove("hidden");
+            document.getElementById("fbUserEmail").textContent = user.email || user.uid;
+            setSyncUI("Connecting...", "amber");
+
+            const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'neetBioOS', 'state');
+            unsubSnapshot = onSnapshot(ref, async (snap) => {
+              showFbError("");
+              if (snap.exists() && snap.data().json) {
+                const remote = JSON.parse(snap.data().json);
+                state = { ...state, ...remote };
+                try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+                renderAll();
+                setSyncUI("Cloud Synced", "emerald");
+              } else {
+                await setDoc(ref, { json: JSON.stringify(state), updatedAt: new Date().toISOString() });
+                setSyncUI("Cloud Synced", "emerald");
+              }
+            }, (err) => {
+              setSyncUI("Sync Blocked", "rose");
+              showFbError(`Sync error (${err.code}): Check that your Firestore Security Rules are published.`);
+            });
+          } else {
+            if (loggedOutEl) loggedOutEl.classList.remove("hidden");
+            if (loggedInEl) loggedInEl.classList.add("hidden");
+            setSyncUI("Sign In Needed", "amber");
+          }
+        });
       } catch (e) {
         setSyncUI("Local Mode", "amber");
+        showFbError("Could not connect Firebase: " + e.message);
       }
     }
+
+    document.getElementById("fbSignInBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      showFbError("");
+      const email = document.getElementById("fbEmail").value.trim();
+      const pass = document.getElementById("fbPassword").value;
+      if (!email || !pass) { showFbError("Enter both email and password."); return; }
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("✅ Signed in! Syncing your data...");
+      } catch (e) {
+        showFbError(`Sign-in failed (${e.code}). Check email/password or Authorized Domains.`);
+      }
+    });
+
+    document.getElementById("fbSignUpBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      showFbError("");
+      const email = document.getElementById("fbEmail").value.trim();
+      const pass = document.getElementById("fbPassword").value;
+      if (!email || pass.length < 6) { showFbError("Enter a valid email and a password of at least 6 characters."); return; }
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        showToast("🎉 Account created & Cloud Sync enabled!");
+      } catch (e) {
+        showFbError(`Account creation failed (${e.code}). If already registered, click Sign In.`);
+      }
+    });
+
+    document.getElementById("fbSignOutBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      await signOut(auth);
+      showToast("Signed out of Cloud Sync.");
+    });
+
+    document.getElementById("fbSyncNowBtn").addEventListener("click", async () => {
+      await saveState();
+      showToast("☁️ Synced with Firebase!");
+    });
 
     // =========================================================
     // 5. NAVIGATION & THEME
@@ -1289,7 +1542,7 @@
       study: "Study & Efficiency Tracker",
       syllabus: "Official NMC NEET 2027 Syllabus",
       revisions: "Spaced Repetition & Master Topics",
-      health: "Noise REP Band, Meals & Gut",
+      health: "Health Tracker",
       screentime: "Mobile Screen Time & Detox",
       supplements: "Supplements & Timing Advisor",
       ai: "Bio-Study AI Coach",
@@ -1333,9 +1586,26 @@
     document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
 
     // =========================================================
-    // 6. ACTIVE LECTURE TRACKER BAR (PERSISTENT ACROSS TABS)
+    // 6. ACTIVE LECTURE & SHORTCUT AUTO-STOPWATCH BAR
     // =========================================================
-    let activeLec = null; // { id, title, platform, subject, url, seconds, paused, interval }
+    let activeLec = null; // { id, isShortcut, title, platform, subject, unit, duration, url, seconds, paused, interval }
+
+    window.launchShortcutAutoTrack = function(shortcutId) {
+      const sc = state.shortcuts.find(s => s.id === shortcutId);
+      if (!sc) return;
+      window.open(sc.url, '_blank', 'noopener,noreferrer');
+      startActiveLectureBar({
+        id: sc.id,
+        isShortcut: true,
+        title: sc.name,
+        platform: detectPlatform(sc.url) || sc.name,
+        subject: "Physics",
+        unit: "",
+        duration: 60,
+        url: sc.url
+      });
+      showToast(`⏱️ Opened ${sc.name} — Auto-Stopwatch started!`);
+    };
 
     window.launchLectureAutoTrack = function(lecId, popOut = false) {
       const lec = state.lectures.find(l => l.id === lecId);
@@ -1348,9 +1618,12 @@
       }
 
       lec.status = "Watching";
+      const promoted = markUnitInProgressIfNotStarted(lec.unit);
       saveState();
       startActiveLectureBar(lec);
-      showToast(`🚀 Launched "${lec.title}" — Auto-Tracking started!`);
+      showToast(promoted
+        ? `🚀 Launched "${lec.title}" — Auto-Tracking started & Syllabus unit set to In Progress!`
+        : `🚀 Launched "${lec.title}" — Auto-Tracking started!`);
     };
 
     window.watchYouTubeInside = function(lecId) {
@@ -1366,6 +1639,7 @@
       document.getElementById("ytQuickNotes").value = lec.notes || "";
       document.getElementById("ytTheaterContainer").classList.remove("hidden");
       lec.status = "Watching";
+      markUnitInProgressIfNotStarted(lec.unit);
       saveState();
       startActiveLectureBar(lec);
       document.getElementById("ytTheaterContainer").scrollIntoView({ behavior: "smooth" });
@@ -1374,7 +1648,7 @@
     function startActiveLectureBar(lec) {
       if (activeLec && activeLec.interval) clearInterval(activeLec.interval);
       activeLec = { ...lec, seconds: 0, paused: false, interval: null };
-      document.getElementById("activeLecPlatform").textContent = lec.platform;
+      document.getElementById("activeLecPlatform").textContent = lec.platform || "Study App";
       document.getElementById("activeLecTitle").textContent = lec.title;
       document.getElementById("activeLecTimer").textContent = "00:00:00";
       document.getElementById("activeLecPauseBtn").textContent = "⏸ Pause";
@@ -1398,22 +1672,36 @@
       if (!activeLec) return;
       clearInterval(activeLec.interval);
       const mins = Math.max(5, Math.round(activeLec.seconds / 60));
-      const lecObj = state.lectures.find(l => l.id === activeLec.id);
-      if (lecObj) {
-        lecObj.status = "Completed";
-        const ytNotes = document.getElementById("ytQuickNotes").value.trim();
-        if (ytNotes && !document.getElementById("ytTheaterContainer").classList.contains("hidden")) {
-          lecObj.notes = ytNotes;
+
+      if (!activeLec.isShortcut) {
+        const lecObj = state.lectures.find(l => l.id === activeLec.id);
+        if (lecObj) {
+          lecObj.status = "Completed";
+          const ytNotes = document.getElementById("ytQuickNotes").value.trim();
+          if (ytNotes && !document.getElementById("ytTheaterContainer").classList.contains("hidden")) {
+            lecObj.notes = ytNotes;
+          }
         }
       }
 
       // Pre-fill Study Logger
-      document.getElementById("studySubject").value = activeLec.subject || "Physics";
-      document.getElementById("studyTopic").value = activeLec.title;
+      const subj = activeLec.subject || "Physics";
+      document.getElementById("studySubject").value = subj;
+      populateFilteredUnitDropdown("studyUnit", subj, true);
+
+      if (activeLec.unit && NMC_SYLLABUS.some(u => u.id === activeLec.unit && u.subject === subj)) {
+        document.getElementById("studyUnit").value = activeLec.unit;
+        document.getElementById("studySubtopic").value = activeLec.isShortcut ? "" : activeLec.title;
+      } else {
+        document.getElementById("studySubtopic").value = activeLec.title;
+      }
+
+      document.getElementById("studyActivity").value = "Attended Lecture";
+      toggleQuestionMetricsBox();
       document.getElementById("studyAimed").value = activeLec.duration || mins;
       document.getElementById("studyActual").value = mins;
       syncEfficiencySlider();
-      document.getElementById("studyLecUrl").value = activeLec.url;
+      document.getElementById("studyLecUrl").value = activeLec.url || "";
 
       document.getElementById("activeLectureBar").classList.add("hidden");
       document.getElementById("ytTheaterContainer").classList.add("hidden");
@@ -1421,7 +1709,7 @@
       activeLec = null;
       saveState();
       switchTab("study");
-      showToast(`✅ Lecture finished (${mins}m)! Review & save to schedule Ebbinghaus revision.`);
+      showToast(`✅ Session finished (${mins}m)! Review chapter & save to log.`);
     }
 
     document.getElementById("activeLecFinishBtn").addEventListener("click", finishActiveLecture);
@@ -1446,25 +1734,37 @@
       document.getElementById("lecPlatformPreview").textContent = `Detected Platform: ${p}`;
     });
 
+    document.getElementById("lecSubject").addEventListener("change", (e) => {
+      populateFilteredUnitDropdown("lecUnit", e.target.value, false, "-- None --");
+    });
+
     document.getElementById("addLectureForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const url = document.getElementById("lecUrl").value.trim();
       const title = document.getElementById("lecTitle").value.trim();
       if (!url || !title) return;
+      const subject = document.getElementById("lecSubject").value;
+      const unit = document.getElementById("lecUnit").value;
+
       state.lectures.unshift({
         id: "lec_" + Date.now(),
         url,
         title,
         platform: detectPlatform(url),
-        subject: document.getElementById("lecSubject").value,
+        subject,
         duration: parseInt(document.getElementById("lecDuration").value, 10) || 60,
         status: document.getElementById("lecStatus").value,
-        unit: document.getElementById("lecUnit").value,
+        unit,
         notes: document.getElementById("lecNotes").value.trim()
       });
+
+      const promoted = markUnitInProgressIfNotStarted(unit);
       e.target.reset();
+      populateFilteredUnitDropdown("lecUnit", document.getElementById("lecSubject").value, false, "-- None --");
       await saveState();
-      showToast("💾 Lecture added to your Study Portal!");
+      showToast(promoted
+        ? "💾 Lecture saved & Syllabus unit automatically set to In Progress!"
+        : "💾 Lecture added to your Study Portal!");
     });
 
     document.getElementById("lecFilterStatus").addEventListener("change", renderPortal);
@@ -1508,7 +1808,7 @@
     });
 
     // =========================================================
-    // 8. STUDY TIMER & EFFICIENCY LOGGER
+    // 8. STUDY TIMER, EFFICIENCY LOGGER & NEET QUESTION SCORING
     // =========================================================
     let tMode = "stopwatch", tRun = false, tInt = null, tElapsed = 0, tRem = 0;
 
@@ -1596,10 +1896,99 @@
       document.getElementById("studyEffVal").textContent = `${e.target.value}%`;
     });
 
+    // Subject -> Filtered Chapter Dropdown in Study Logger
+    document.getElementById("studySubject").addEventListener("change", (e) => {
+      populateFilteredUnitDropdown("studyUnit", e.target.value, true);
+    });
+
+    document.getElementById("studyUnit").addEventListener("change", (e) => {
+      const hint = document.getElementById("subtopicReqHint");
+      if (e.target.value === "__CUSTOM__") {
+        hint.textContent = "(Required for Custom)";
+        hint.className = "text-rose-500 font-bold";
+      } else {
+        hint.textContent = "(Optional)";
+        hint.className = "text-slate-400";
+      }
+    });
+
+    // Show/Hide Question Metrics Box
+    function toggleQuestionMetricsBox() {
+      const act = document.getElementById("studyActivity").value;
+      const box = document.getElementById("questionMetricsBox");
+      if (act === "Practiced Questions (MCQs)" || act === "Solved Modules") {
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+    document.getElementById("studyActivity").addEventListener("change", toggleQuestionMetricsBox);
+
+    function updateLiveQuestionPreview() {
+      const total = parseInt(document.getElementById("qTotal").value, 10) || 0;
+      const correct = parseInt(document.getElementById("qCorrect").value, 10) || 0;
+      const wrong = parseInt(document.getElementById("qWrong").value, 10) || 0;
+      const errEl = document.getElementById("qValidationError");
+      const previewEl = document.getElementById("qLivePreview");
+
+      if (total > 0 && (correct + wrong > total)) {
+        errEl.classList.remove("hidden");
+        previewEl.textContent = "Invalid counts";
+      } else {
+        errEl.classList.add("hidden");
+        const unattempted = Math.max(0, total - correct - wrong);
+        const score = (correct * 4) - wrong;
+        previewEl.textContent = total > 0
+          ? `Unattempted: ${unattempted} • Est. Score: ${score}/${total * 4}`
+          : "Unattempted: 0";
+      }
+    }
+    ["qTotal", "qCorrect", "qWrong"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateLiveQuestionPreview);
+    });
+
     document.getElementById("studyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const subject = document.getElementById("studySubject").value;
-      const topic = document.getElementById("studyTopic").value.trim();
+      const unitId = document.getElementById("studyUnit").value;
+      const subtopic = document.getElementById("studySubtopic").value.trim();
+      const activity = document.getElementById("studyActivity").value;
+
+      let topic = "";
+      if (unitId === "__CUSTOM__") {
+        if (!subtopic) {
+          showToast("⚠️ Please enter a custom topic name.");
+          return;
+        }
+        topic = subtopic;
+      } else {
+        const uObj = NMC_SYLLABUS.find(u => u.id === unitId);
+        topic = uObj ? (subtopic ? `${uObj.name} (${subtopic})` : uObj.name) : (subtopic || "General Study");
+      }
+
+      // Question stats validation
+      let questionStats = null;
+      if (activity === "Practiced Questions (MCQs)" || activity === "Solved Modules") {
+        const total = parseInt(document.getElementById("qTotal").value, 10) || 0;
+        const correct = parseInt(document.getElementById("qCorrect").value, 10) || 0;
+        const wrong = parseInt(document.getElementById("qWrong").value, 10) || 0;
+
+        if (total > 0) {
+          if (correct + wrong > total) {
+            document.getElementById("qValidationError").classList.remove("hidden");
+            showToast("⚠️ Correct + Wrong cannot exceed Total Questions.");
+            return;
+          }
+          const unattempted = Math.max(0, total - correct - wrong);
+          const attempted = correct + wrong;
+          const neetScore = (correct * 4) - wrong;
+          const maxScore = total * 4;
+          const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+          const attemptRate = Math.round((attempted / total) * 100);
+          questionStats = { total, correct, wrong, unattempted, neetScore, maxScore, accuracy, attemptRate };
+        }
+      }
+
       const aimed = parseInt(document.getElementById("studyAimed").value, 10) || 60;
       const actual = parseInt(document.getElementById("studyActual").value, 10) || 30;
       const eff = parseInt(document.getElementById("studyEffSlider").value, 10) || 80;
@@ -1609,24 +1998,56 @@
       const factors = Array.from(selectedFactors);
 
       const fObj = FOCUS_STATES.find(f => f.id === focus) || FOCUS_STATES[0];
-      const lowEncoding = fObj.isLow || eff < 60;
+      const lowEncoding = fObj.isLow || eff < 60 || (questionStats && questionStats.accuracy < 60);
+
+      // Auto-promote syllabus unit to In Progress
+      if (unitId && unitId !== "__CUSTOM__") {
+        markUnitInProgressIfNotStarted(unitId);
+      }
 
       state.sessions.unshift({
-        id: "s_" + Date.now(), subject, topic, aimed, actual, eff, focus, factors, date, lecUrl
+        id: "s_" + Date.now(), subject, unitId: unitId !== "__CUSTOM__" ? unitId : "", topic, activity,
+        questionStats, aimed, actual, eff, focus, factors, date, lecUrl
       });
 
       const key = `${subject}::${topic}`;
       const prev = state.topicMeta[key];
       const stage = prev ? Math.min(5, prev.stage + (lowEncoding ? 0 : 1)) : 1;
       const interval = lowEncoding ? 1 : REVISION_DAYS[stage - 1];
-      state.topicMeta[key] = { subject, topic, stage, lastStudied: date, nextDue: addDays(date, interval), lowEncoding };
+      const nextDue = addDays(date, interval);
+      state.topicMeta[key] = { subject, topic, stage, lastStudied: date, nextDue, lowEncoding };
 
-      document.getElementById("studyTopic").value = "";
+      // Show Question Session Summary Card if questions were logged
+      const sumCard = document.getElementById("questionSummaryCard");
+      if (questionStats) {
+        document.getElementById("qSumHeader").textContent = `${subject} • ${topic} (${activity})`;
+        document.getElementById("qSumScore").textContent = `${questionStats.neetScore} / ${questionStats.maxScore}`;
+        document.getElementById("qSumAcc").textContent = `${questionStats.accuracy}%`;
+        document.getElementById("qSumAttempt").textContent = `${questionStats.attemptRate}%`;
+        document.getElementById("qSumRev").textContent = lowEncoding ? `Tomorrow (Low Encoding)` : nextDue;
+        document.getElementById("qSumPills").innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✅ Correct: ${questionStats.correct} (+${questionStats.correct * 4})</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400">❌ Wrong: ${questionStats.wrong} (-${questionStats.wrong})</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">⬜ Unattempted: ${questionStats.unattempted} (0)</span>
+        `;
+        sumCard.classList.remove("hidden");
+      } else {
+        sumCard.classList.add("hidden");
+      }
+
+      // Reset inputs
+      document.getElementById("studySubtopic").value = "";
       document.getElementById("studyLecUrl").value = "";
+      document.getElementById("qTotal").value = "";
+      document.getElementById("qCorrect").value = "";
+      document.getElementById("qWrong").value = "";
+      updateLiveQuestionPreview();
       selectedFactors.clear();
       renderStudyControls();
       await saveState();
-      showToast(lowEncoding ? "Saved! Low Encoding flagged — urgent recall tomorrow." : "Study session saved & revision scheduled!");
+      showToast(lowEncoding
+        ? "Saved! Low Encoding flagged — urgent recall scheduled for tomorrow."
+        : "Study session saved & scientific revision scheduled!");
     });
 
     window.markTopicRevised = async function(key) {
@@ -1639,7 +2060,8 @@
       m.nextDue = addDays(t, REVISION_DAYS[nextStage - 1]);
       m.lowEncoding = false;
       state.sessions.unshift({
-        id: "rev_" + Date.now(), subject: m.subject, topic: m.topic, aimed: 20, actual: 20, eff: 95,
+        id: "rev_" + Date.now(), subject: m.subject, unitId: "", topic: m.topic, activity: "Revision",
+        questionStats: null, aimed: 20, actual: 20, eff: 95,
         focus: "100% Deep Focus", factors: ["Active Recall"], date: t, lecUrl: ""
       });
       await saveState();
@@ -1654,7 +2076,7 @@
     };
 
     // =========================================================
-    // 9. HEALTH, MEALS, GUT, SCREEN TIME & SUPPLEMENTS
+    // 9. HEALTH, MEALS (WITH TIME), GUT HEALTH, SCREEN & SUPPLEMENTS
     // =========================================================
     document.getElementById("noiseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1684,13 +2106,15 @@
     document.getElementById("mealForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       state.meals.unshift({
-        id: "m_" + Date.now(), date: todayStr(),
+        id: "m_" + Date.now(),
+        date: todayStr(),
         type: document.getElementById("mealType").value,
         heaviness: document.getElementById("mealHeaviness").value,
         food: document.getElementById("mealFood").value.trim(),
-        time: new Date().toTimeString().slice(0, 5)
+        time: document.getElementById("mealTime").value || nowTimeStr()
       });
       document.getElementById("mealFood").value = "";
+      document.getElementById("mealTime").value = nowTimeStr();
       await saveState();
       showToast("🍽️ Meal logged!");
     });
@@ -1706,7 +2130,7 @@
       });
       document.getElementById("gutNotes").value = "";
       await saveState();
-      showToast("🩺 Gut status logged!");
+      showToast("🩺 Gut Health logged!");
     });
 
     document.getElementById("screenForm").addEventListener("submit", async (e) => {
@@ -1725,69 +2149,134 @@
       showToast("📱 Screen time logged!");
     });
 
-    // Supplement Advisor
-    document.getElementById("checkSuppBtn").addEventListener("click", () => {
-      const name = document.getElementById("suppName").value;
-      const time = document.getElementById("suppTime").value || new Date().toTimeString().slice(0, 5);
-      const hour = parseInt(time.split(":")[0], 10);
-      const recentConstip = state.gutLogs.slice(0, 2).some(g => g.status.includes("Constipation"));
+    // Supplements: Show/Hide Custom Name Input
+    document.getElementById("suppName").addEventListener("change", (e) => {
+      const wrap = document.getElementById("suppCustomWrap");
+      if (e.target.value === "Other (Enter Manually)") {
+        wrap.classList.remove("hidden");
+        document.getElementById("suppCustomName").focus();
+      } else {
+        wrap.classList.add("hidden");
+      }
+    });
 
-      let verdict = "✅ Safe to take now. No major sleep or study conflict detected.";
-      let tone = "emerald";
+    function getSelectedSupplementName() {
+      const sel = document.getElementById("suppName").value;
+      if (sel === "Other (Enter Manually)") {
+        return document.getElementById("suppCustomName").value.trim();
+      }
+      return sel;
+    }
 
-      if (name === "Caffeine / Coffee" && hour >= 15) {
-        verdict = "⚠️ AVOID NOW: Taking caffeine after 3:00 PM can disrupt deep sleep and lower tomorrow's Noise REP Sleep & Recovery scores.";
-        tone = "rose";
-      } else if (name === "Vitamin B-Complex" && hour >= 18) {
-        verdict = "⚠️ CAUTION: B-Complex is energizing and best taken in the morning/afternoon so it doesn't delay sleep onset.";
-        tone = "amber";
-      } else if (name === "Iron Supplement" && recentConstip) {
-        verdict = "⚠️ GUT WARNING: You logged constipation recently. Iron supplements can worsen constipation — increase water/fiber or consult your doctor.";
-        tone = "rose";
-      } else if (name === "Magnesium Glycinate" && hour < 19) {
-        verdict = "💡 TIMING TIP: Magnesium Glycinate promotes relaxation; best taken 45–60 mins before bedtime rather than before a heavy Physics session.";
-        tone = "amber";
+    // Gemini-First Supplement Advisor (Strict "Not Connected" when offline/no API key)
+    document.getElementById("checkSuppBtn").addEventListener("click", async () => {
+      const name = getSelectedSupplementName();
+      if (!name) {
+        showToast("⚠️ Please enter the supplement name.");
+        return;
+      }
+      const amount = document.getElementById("suppAmount").value.trim() || "Standard dose (not specified)";
+      const time = document.getElementById("suppTime").value || nowTimeStr();
+      const box = document.getElementById("suppVerdictBox");
+
+      if (!vault.apiKey || !vault.apiKey.trim()) {
+        box.className = "p-4 rounded-xl text-xs leading-relaxed border bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 font-semibold";
+        box.textContent = NOT_CONNECTED_MSG;
+        box.classList.remove("hidden");
+        return;
       }
 
-      const box = document.getElementById("suppVerdictBox");
-      box.className = `p-4 rounded-xl text-xs leading-relaxed border bg-${tone}-500/10 border-${tone}-500/30 text-${tone}-700 dark:text-${tone}-300`;
-      box.textContent = verdict;
+      box.className = "p-4 rounded-xl text-xs leading-relaxed border bg-indigo-500/10 border-indigo-500/30 text-indigo-600 dark:text-indigo-300 animate-pulse";
+      box.textContent = `⏳ Asking Gemini AI about taking ${name} (${amount}) at ${time}...`;
       box.classList.remove("hidden");
+
+      const prompt = `Is it safe and optimal for this NEET 2027 student to take "${name}" (Amount/Dose: ${amount}) at ${time} (24-hour time)?
+Evaluate sleep-cycle disruption (including late-night/early-morning hours like 1 AM - 5 AM), study alertness, recent meals, gut health, and Noise REP sleep/recovery scores. Give a clear verdict (SAFE / CAUTION / AVOID NOW) and 2-3 concise bullet points.
+
+Student Full App Telemetry JSON:
+${JSON.stringify(buildAnonymizedTelemetry())}`;
+
+      const res = await callGemini(prompt, false);
+      box.classList.remove("animate-pulse");
+      if (!res.connected) {
+        box.className = "p-4 rounded-xl text-xs leading-relaxed border bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 font-semibold";
+        box.textContent = NOT_CONNECTED_MSG;
+      } else {
+        box.className = "p-4 rounded-xl text-xs leading-relaxed border bg-slate-100 dark:bg-slate-900 border-indigo-300 dark:border-indigo-800 text-slate-800 dark:text-slate-200";
+        box.innerHTML = res.text.replace(/\n/g, "<br/>");
+      }
     });
 
     document.getElementById("logSuppBtn").addEventListener("click", async () => {
+      const name = getSelectedSupplementName();
+      if (!name) {
+        showToast("⚠️ Please enter the supplement name.");
+        return;
+      }
+      const amount = document.getElementById("suppAmount").value.trim() || "1 serving";
       state.supplements.unshift({
         id: "sup_" + Date.now(),
         date: todayStr(),
-        time: document.getElementById("suppTime").value || new Date().toTimeString().slice(0, 5),
-        name: document.getElementById("suppName").value
+        time: document.getElementById("suppTime").value || nowTimeStr(),
+        name,
+        amount
       });
+      document.getElementById("suppAmount").value = "";
+      document.getElementById("suppCustomName").value = "";
       await saveState();
-      showToast("💊 Supplement logged!");
+      showToast(`💊 Logged ${name} (${amount})!`);
     });
 
     // =========================================================
-    // 10. GEMINI AI COACH + LIVE WEB SEARCH + VISION AUTO-FILL
+    // 10. GEMINI AI COACH + FULL APP TELEMETRY + VISION AUTO-FILL
     // =========================================================
     function buildAnonymizedTelemetry() {
       const t = todayStr();
-      const latestNoise = state.noiseLogs[0] || null;
-      const latestScreen = state.screenLogs[0] || null;
-      const latestGut = state.gutLogs[0] || null;
-      const dueRevs = Object.values(state.topicMeta).filter(m => m.nextDue <= t).map(m => `${m.subject}: ${m.topic}`);
-      const sylDone = Object.values(state.syllabus).filter(v => v === "Completed" || v === "Revised").length;
-      const pwQueue = state.lectures.filter(l => l.status !== "Completed").slice(0, 5).map(l => `${l.platform} - ${l.title} (${l.subject})`);
+      const dueRevs = Object.values(state.topicMeta)
+        .filter(m => m.nextDue <= t)
+        .map(m => ({ subject: m.subject, topic: m.topic, stage: m.stage, nextDue: m.nextDue, lowEncoding: m.lowEncoding }));
+
+      const completedUnits = [];
+      const inProgressUnits = [];
+      NMC_SYLLABUS.forEach(u => {
+        const st = state.syllabus[u.id] || "Not Started";
+        if (st === "Completed" || st === "Revised") completedUnits.push(`${u.id}: ${u.name} (${st})`);
+        else if (st === "In Progress") inProgressUnits.push(`${u.id}: ${u.name}`);
+      });
+
+      const pendingLectures = state.lectures
+        .filter(l => l.status !== "Completed")
+        .slice(0, 10)
+        .map(l => ({ title: l.title, platform: l.platform, subject: l.subject, unit: l.unit, status: l.status, duration: l.duration }));
+
+      const waterEntries = Object.entries(state.water).slice(-7).reduce((acc, [k, v]) => { acc[k] = v; return acc; }, {});
+
       return {
         date: t,
+        currentTime: nowTimeStr(),
         daysToNEET2027: diffDays(t, state.targetDate),
-        noiseREP: latestNoise,
-        screenTime: latestScreen,
-        gutStatus: latestGut,
+        healthTracker_NoiseREP: {
+          latest: state.noiseLogs[0] || null,
+          recent7Days: state.noiseLogs.slice(0, 7)
+        },
+        meals: state.meals.slice(0, 15).map(m => ({ date: m.date, time: m.time, type: m.type, heaviness: m.heaviness, food: m.food })),
         waterGlassesToday: state.water[t] || 0,
-        syllabusCompletedUnits: `${sylDone}/50`,
-        dueRevisionsToday: dueRevs.slice(0, 6),
-        pendingLectures: pwQueue,
-        recentStudySessions: state.sessions.slice(0, 5).map(s => ({ subject: s.subject, topic: s.topic, mins: s.actual, eff: s.eff, focus: s.focus }))
+        recentWaterHistory: waterEntries,
+        gutHealthLogs: state.gutLogs.slice(0, 7),
+        supplementsLogged: state.supplements.slice(0, 15).map(s => ({ date: s.date, time: s.time, name: s.name, amount: s.amount || "Not specified" })),
+        screenTimeLogs: state.screenLogs.slice(0, 7),
+        syllabusProgress: {
+          completedCount: `${completedUnits.length}/50`,
+          inProgressUnits,
+          completedOrRevisedUnits: completedUnits
+        },
+        recentStudySessions: state.sessions.slice(0, 15).map(s => ({
+          date: s.date, subject: s.subject, topic: s.topic, activity: s.activity || "Study",
+          aimed: s.aimed, actual: s.actual, eff: s.eff, focus: s.focus, factors: s.factors,
+          questionStats: s.questionStats || null
+        })),
+        pendingLectures,
+        dueRevisionsToday: dueRevs
       };
     }
 
@@ -1796,13 +2285,17 @@
     }
 
     async function callGemini(prompt, useSearch = false, base64Image = null, mimeType = "image/png") {
+      if (!vault.apiKey || !vault.apiKey.trim()) {
+        return { connected: false, text: NOT_CONNECTED_MSG, sources: [] };
+      }
+
       const t = todayStr();
       if (vault.capDate !== t) { vault.capDate = t; vault.capUsed = 0; }
       if (vault.capUsed >= vault.dailyCap) {
-        return { text: buildOfflineFallback(prompt) + "\n\n(Daily soft cap reached — adjust in Sync & Privacy Vault if needed.)", sources: [] };
+        return { connected: false, text: "⚠️ Daily AI soft cap reached. Increase your Daily Soft Cap in ⚙️ Sync & Privacy Vault.", sources: [] };
       }
 
-      const apiKey = vault.apiKey || "";
+      const apiKey = vault.apiKey.trim();
       const model = vault.model || "gemini-3-flash-preview";
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
@@ -1812,7 +2305,7 @@
       const payload = {
         contents: [{ role: "user", parts }],
         systemInstruction: {
-          parts: [{ text: "You are a concise, science-backed NEET 2027 Bio-Study Coach. Give practical, structured advice using the student's anonymized Noise REP, study efficiency, syllabus, screen time, and PW lecture telemetry. Never give medical diagnoses." }]
+          parts: [{ text: "You are a concise, science-backed NEET 2027 Bio-Study Coach. Give practical, structured advice using the student's full anonymized telemetry (Noise REP, meals with times, gut health, supplements with doses, screen time, NMC syllabus, study sessions, NEET MCQ scores, and PW lectures). Never give medical diagnoses." }]
         }
       };
       if (useSearch && !base64Image) payload.tools = [{ google_search: {} }];
@@ -1832,27 +2325,10 @@
         let sources = [];
         const gm = cand?.groundingMetadata?.groundingAttributions || [];
         sources = gm.map(a => ({ title: a.web?.title, uri: a.web?.uri })).filter(s => s.uri);
-        return { text, sources };
+        return { connected: true, text, sources };
       } catch (e) {
-        return { text: buildOfflineFallback(prompt), sources: [] };
+        return { connected: false, text: NOT_CONNECTED_MSG, sources: [] };
       }
-    }
-
-    function buildOfflineFallback(prompt) {
-      const tel = buildAnonymizedTelemetry();
-      let tips = [`⚡ Offline Bio-Study Coach Summary (${tel.daysToNEET2027} days to NEET 2027):`];
-      if (tel.noiseREP && tel.noiseREP.recovery < 60) {
-        tips.push(`• Your Noise REP Recovery is ${tel.noiseREP.recovery}%. Prioritize lighter NCERT Biology reading & revision today instead of heavy Physics derivations.`);
-      } else {
-        tips.push(`• Good readiness! Tackle your pending lectures (${tel.pendingLectures[0] || "Physics/Chemistry"}) in a 50/10 Deep Work block.`);
-      }
-      if (tel.dueRevisionsToday.length > 0) {
-        tips.push(`• Urgent Ebbinghaus Revisions (${tel.dueRevisionsToday.length}): ${tel.dueRevisionsToday.slice(0, 3).join(", ")}.`);
-      }
-      if (tel.screenTime && tel.screenTime.distract > 60) {
-        tips.push(`• Screen Time Alert: ${tel.screenTime.distract}m distraction logged. Keep phone in another room during PW/YouTube study blocks.`);
-      }
-      return tips.join("\n");
     }
 
     async function sendAiMessage(userText) {
@@ -1870,7 +2346,7 @@
       if (el) {
         el.classList.remove("animate-pulse");
         let html = res.text.replace(/\n/g, "<br/>");
-        if (res.sources.length) {
+        if (res.sources && res.sources.length) {
           html += `<div class="mt-2 pt-2 border-t border-slate-300 dark:border-slate-700 text-[11px]"><strong>Sources:</strong> ` +
             res.sources.slice(0, 3).map(s => `<a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="text-indigo-500 underline mr-2">${s.title || "Link"}</a>`).join("") + `</div>`;
         }
@@ -1894,7 +2370,7 @@
 
     document.getElementById("generateBriefingBtn").addEventListener("click", async () => {
       const box = document.getElementById("aiBriefingBox");
-      box.textContent = "⏳ Analyzing your Noise REP scores, PW queue & Ebbinghaus revisions...";
+      box.textContent = "⏳ Analyzing your Noise REP scores, meals, gut health, PW queue & Ebbinghaus revisions...";
       const res = await callGemini(`Give a 4-bullet personalized NEET 2027 Daily Briefing based on this telemetry:\n${JSON.stringify(buildAnonymizedTelemetry())}`, false);
       box.innerHTML = res.text.replace(/\n/g, "<br/>");
     });
@@ -1904,11 +2380,20 @@
       document.getElementById(inputId).addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
+        if (!vault.apiKey || !vault.apiKey.trim()) {
+          showToast(NOT_CONNECTED_MSG);
+          e.target.value = "";
+          return;
+        }
         const reader = new FileReader();
         reader.onload = async () => {
           showToast("📸 Analyzing screenshot with Gemini Vision...");
           const base64 = reader.result.split(",")[1];
           const res = await callGemini(prompt + " Return ONLY valid JSON with no markdown.", false, base64, file.type);
+          if (!res.connected) {
+            showToast(NOT_CONNECTED_MSG);
+            return;
+          }
           try {
             const cleaned = res.text.replace(/```json|```/g, "").trim();
             const obj = JSON.parse(cleaned);
@@ -1950,12 +2435,13 @@
     // 11. RENDER FUNCTIONS
     // =========================================================
     function renderPortal() {
-      // Dock
+      // Quick-Launch Dock (triggers Auto-Stopwatch)
       document.getElementById("studyDockGrid").innerHTML = state.shortcuts.map(s => `
-        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition text-center gap-1.5">
+        <button type="button" onclick="launchShortcutAutoTrack('${s.id}')" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition text-center gap-1.5 cursor-pointer">
           <span class="text-2xl">${s.icon}</span>
           <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate w-full">${s.name}</span>
-        </a>
+          <span class="text-[10px] font-semibold text-indigo-500">⏱️ Auto-Track</span>
+        </button>
       `).join("");
 
       // Filter Queue
@@ -1970,12 +2456,14 @@
           const isYT = l.platform === "YouTube" && extractYouTubeEmbed(l.url);
           const isPW = l.platform === "PW Live";
           const statusColor = l.status === "Completed" ? "bg-emerald-500/15 text-emerald-500" : (l.status === "Watching" ? "bg-amber-500/15 text-amber-500" : "bg-indigo-500/15 text-indigo-500");
+          const unitObj = l.unit ? NMC_SYLLABUS.find(u => u.id === l.unit) : null;
           return `
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isPW ? 'bg-cyan-500/20 text-cyan-500' : (isYT ? 'bg-rose-500/20 text-rose-500' : 'bg-slate-500/20 text-slate-400')}">${l.platform}</span>
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${l.subject}</span>
+                  ${unitObj ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/15 text-indigo-500">${unitObj.id}: ${unitObj.name}</span>` : ''}
                   <span class="text-[11px] text-slate-500">${l.duration}m</span>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -2012,7 +2500,6 @@
 
     function renderSyllabus() {
       const search = document.getElementById("sylSearch").value.toLowerCase();
-      const cycle = ["Not Started", "In Progress", "Completed", "Revised"];
       const badgeCls = {
         "Not Started": "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400",
         "In Progress": "bg-amber-500/20 text-amber-600 dark:text-amber-400",
@@ -2134,20 +2621,23 @@
       }
 
       document.getElementById("waterCount").textContent = state.water[t] || 0;
-      document.getElementById("mealsList").innerHTML = state.meals.slice(0, 6).map(m => `
-        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex justify-between">
+      document.getElementById("mealsList").innerHTML = state.meals.slice(0, 8).map(m => `
+        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex justify-between gap-2">
           <div><strong>${m.type}</strong> (${m.heaviness}): ${m.food}</div>
-          <span class="text-slate-400">${m.time}</span>
+          <span class="text-slate-400 shrink-0">${m.time}</span>
         </div>
       `).join("") || `<div class="text-slate-500 text-center py-3">No meals logged yet.</div>`;
 
-      // 7-day gut strip
+      // 7-day Gut Health strip with tooltips
       const strip = [];
       for (let i = 6; i >= 0; i--) {
         const d = addDays(t, -i);
         const log = state.gutLogs.find(g => g.date === d);
-        const color = !log ? "bg-slate-200 dark:bg-slate-800 text-slate-500" : (log.status === "Normal" ? "bg-emerald-500/20 text-emerald-500" : "bg-rose-500/20 text-rose-500");
-        strip.push(`<div class="p-2 rounded-xl ${color}"><div class="text-[10px] font-bold">${d.slice(5)}</div><div class="text-xs font-extrabold">${log ? (log.status === "Normal" ? "✓" : "!") : "·"}</div></div>`);
+        const color = !log
+          ? "bg-slate-200 dark:bg-slate-800 text-slate-500"
+          : (log.status === "Normal" ? "bg-emerald-500/20 text-emerald-500" : "bg-rose-500/20 text-rose-500");
+        const tip = log ? `${log.status}${log.notes ? ' — ' + log.notes : ''}` : "No log";
+        strip.push(`<div class="p-2 rounded-xl ${color}" title="${tip}"><div class="text-[10px] font-bold">${d.slice(5)}</div><div class="text-xs font-extrabold">${log ? (log.status === "Normal" ? "✓" : "!") : "·"}</div></div>`);
       }
       document.getElementById("gutStrip").innerHTML = strip.join("");
 
@@ -2169,10 +2659,11 @@
         box.innerHTML = `<div class="text-xs text-slate-500">Log today's mobile screen time above to see your Distraction Ratio.</div>`;
       }
 
-      // Supplements log
-      document.getElementById("suppLogList").innerHTML = state.supplements.slice(0, 8).map(s => `
-        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex justify-between">
-          <strong>${s.name}</strong><span class="text-slate-400">${s.date} • ${s.time}</span>
+      // Supplements log (with amount)
+      document.getElementById("suppLogList").innerHTML = state.supplements.slice(0, 12).map(s => `
+        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex justify-between items-center gap-2">
+          <div><strong>${s.name}</strong> <span class="text-indigo-500 font-semibold">${s.amount ? `(${s.amount})` : ''}</span></div>
+          <span class="text-slate-400 shrink-0">${s.date} • ${s.time}</span>
         </div>
       `).join("") || `<div class="text-slate-500 text-center py-4">No supplements logged yet.</div>`;
     }
@@ -2199,13 +2690,13 @@
       // Smart Routine Generator
       const noise = state.noiseLogs[0];
       const heavyMeal = state.meals.some(m => m.date === t && m.heaviness === "Heavy");
-      const constip = state.gutLogs.some(g => g.date === t && g.status.includes("Constipation"));
+      const gutIssue = state.gutLogs.some(g => g.date === t && g.status !== "Normal");
       const due = Object.values(state.topicMeta).filter(m => m.nextDue <= t);
       const blocks = [
         { time: noise ? noise.wake : "06:30", title: "Morning Prime Block (High Cognitive Load)", desc: noise && noise.recovery < 60 ? "Recovery is low — do NCERT Biology reading & flashcards instead of tough numericals." : "High readiness — tackle Physics / Physical Chemistry or your saved PW Lecture." },
         { time: "11:00", title: "Ebbinghaus Active Recall Block", desc: due.length ? `Revise ${due.length} due topic(s): ${due.slice(0, 2).map(x => x.topic).join(", ")}.` : "All caught up! Practice 45 NEET PYQs." },
         { time: "15:00", title: "Afternoon Block", desc: heavyMeal ? "Heavy meal logged — take a 15-min walk + light diagram/formula revision to beat slump." : "Watch 1 saved PW/YouTube lecture with Auto-Track enabled." },
-        { time: "21:00", title: "Wind-Down & Gut/Sleep Prep", desc: constip ? "Constipation logged — hydrate well, avoid late caffeine & aim for 7.5h sleep." : "Quick 15-min NCERT highlights review, no screens 30m before sleep." }
+        { time: "21:00", title: "Wind-Down & Gut/Sleep Prep", desc: gutIssue ? "Gut issue logged today — hydrate well, avoid late caffeine & aim for 7.5h sleep." : "Quick 15-min NCERT highlights review, no screens 30m before sleep." }
       ];
       document.getElementById("smartRoutineList").innerHTML = blocks.map(b => `
         <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex gap-3">
@@ -2214,18 +2705,27 @@
         </div>
       `).join("");
 
-      // Study History Table
+      // Study History Table (with Activity Type & NEET Score Badge)
       document.getElementById("studyCountBadge").textContent = `${state.sessions.length} logged`;
-      document.getElementById("studyHistoryBody").innerHTML = state.sessions.slice(0, 15).map(s => `
-        <tr class="hover:bg-slate-100/50 dark:hover:bg-slate-800/40">
-          <td class="p-3 text-slate-500">${s.date}</td>
-          <td class="p-3"><span class="font-bold text-indigo-500">${s.subject}</span> • ${s.topic}</td>
-          <td class="p-3 font-bold">${fmtDur(s.actual)} / ${fmtDur(s.aimed)}</td>
-          <td class="p-3 font-extrabold ${s.eff >= 80 ? 'text-emerald-500' : (s.eff < 60 ? 'text-rose-500' : 'text-amber-500')}">${s.eff}%</td>
-          <td class="p-3">${s.focus}</td>
-          <td class="p-3 text-right"><button onclick="deleteSession('${s.id}')" class="text-rose-500 font-bold">✕</button></td>
-        </tr>
-      `).join("") || `<tr><td colspan="6" class="p-5 text-center text-slate-500">No study sessions logged yet.</td></tr>`;
+      document.getElementById("studyHistoryBody").innerHTML = state.sessions.slice(0, 15).map(s => {
+        const qBadge = s.questionStats
+          ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold text-[10px]">${s.questionStats.neetScore}/${s.questionStats.maxScore} (${s.questionStats.accuracy}%)</span>`
+          : "";
+        return `
+          <tr class="hover:bg-slate-100/50 dark:hover:bg-slate-800/40">
+            <td class="p-3 text-slate-500 whitespace-nowrap">${s.date}</td>
+            <td class="p-3"><span class="font-bold text-indigo-500">${s.subject}</span> • ${s.topic}</td>
+            <td class="p-3">
+              <div class="font-semibold text-slate-700 dark:text-slate-200">${s.activity || "Study"}</div>
+              ${qBadge}
+            </td>
+            <td class="p-3 font-bold whitespace-nowrap">${fmtDur(s.actual)} / ${fmtDur(s.aimed)}</td>
+            <td class="p-3 font-extrabold ${s.eff >= 80 ? 'text-emerald-500' : (s.eff < 60 ? 'text-rose-500' : 'text-amber-500')}">${s.eff}%</td>
+            <td class="p-3 whitespace-nowrap">${s.focus}</td>
+            <td class="p-3 text-right"><button onclick="deleteSession('${s.id}')" class="text-rose-500 font-bold">✕</button></td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="7" class="p-5 text-center text-slate-500">No study sessions logged yet.</td></tr>`;
     }
 
     function renderCharts() {
@@ -2233,7 +2733,6 @@
       const tc = isDark ? "#cbd5e1" : "#475569";
       const gc = isDark ? "rgba(148,163,184,0.12)" : "rgba(148,163,184,0.2)";
 
-      // Correlation Cards
       document.getElementById("correlationCards").innerHTML = `
         <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><div class="text-xs font-bold text-indigo-500">📈 Efficiency Insight</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sessions logged with 100% Deep Focus average higher retention and fewer Ebbinghaus resets.</p></div>
         <div class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><div class="text-xs font-bold text-emerald-500">⌚ Noise REP Link</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Keeping Recovery above 70% directly supports 50/10 Deep Work Physics sessions.</p></div>
@@ -2262,7 +2761,7 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: tc }, grid: { color: gc } }, x: { ticks: { color: tc }, grid: { display: false } } } }
       });
 
-      // 3. Recovery vs Efficiency
+      // 3. Recovery vs Sleep
       const nLast = state.noiseLogs.slice(0, 7).reverse();
       if (charts.rec) charts.rec.destroy();
       charts.rec = new Chart(document.getElementById("chartRecovery"), {
@@ -2290,7 +2789,7 @@
     }
 
     function renderStudyControls() {
-      document.getElementById("focusCardsGrid").innerHTML = FOCUS_STATES.map((f, i) => `
+      document.getElementById("focusCardsGrid").innerHTML = FOCUS_STATES.map(f => `
         <button type="button" data-f="${f.id}" class="fcard p-2 rounded-xl border text-xs font-bold transition ${document.getElementById("studyFocus").value === f.id ? 'border-indigo-500 bg-indigo-500/15 text-indigo-500' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'}">
           ${f.emoji} ${f.id}
         </button>
@@ -2357,13 +2856,13 @@
     document.getElementById("loadSampleBtn").addEventListener("click", async () => {
       const t = todayStr(), d1 = addDays(t, -1), d3 = addDays(t, -3);
       state.sessions = [
-        { id: "sm1", subject: "Physics", topic: "Electrostatics & Gauss Law", aimed: 90, actual: 75, eff: 83, focus: "100% Deep Focus", factors: ["Quiet Room"], date: t, lecUrl: USER_PW_LECTURE.url },
-        { id: "sm2", subject: "Biology", topic: "Human Reproduction", aimed: 60, actual: 45, eff: 55, focus: "Sleepy", factors: ["Post-Meal Slump"], date: d1, lecUrl: "" },
-        { id: "sm3", subject: "Chemistry", topic: "Chemical Thermodynamics", aimed: 60, actual: 60, eff: 92, focus: "100% Deep Focus", factors: ["Well Rested"], date: d3, lecUrl: "" }
+        { id: "sm1", subject: "Physics", unitId: "P11", topic: "Electrostatics (Gauss Law)", activity: "Practiced Questions (MCQs)", questionStats: { total: 45, correct: 38, wrong: 4, unattempted: 3, neetScore: 148, maxScore: 180, accuracy: 90, attemptRate: 93 }, aimed: 90, actual: 75, eff: 83, focus: "100% Deep Focus", factors: ["Quiet Room"], date: t, lecUrl: USER_PW_LECTURE.url },
+        { id: "sm2", subject: "Biology", unitId: "B06", topic: "Reproduction", activity: "Attended Lecture", questionStats: null, aimed: 60, actual: 45, eff: 55, focus: "Sleepy", factors: ["Post-Meal Slump"], date: d1, lecUrl: "" },
+        { id: "sm3", subject: "Chemistry", unitId: "C04", topic: "Chemical Thermodynamics", activity: "Solved Modules", questionStats: { total: 30, correct: 24, wrong: 3, unattempted: 3, neetScore: 93, maxScore: 120, accuracy: 89, attemptRate: 90 }, aimed: 60, actual: 60, eff: 92, focus: "100% Deep Focus", factors: ["Well Rested"], date: d3, lecUrl: "" }
       ];
       state.topicMeta = {
-        "Physics::Electrostatics & Gauss Law": { subject: "Physics", topic: "Electrostatics & Gauss Law", stage: 1, lastStudied: t, nextDue: addDays(t, 1), lowEncoding: false },
-        "Biology::Human Reproduction": { subject: "Biology", topic: "Human Reproduction", stage: 1, lastStudied: d1, nextDue: t, lowEncoding: true },
+        "Physics::Electrostatics (Gauss Law)": { subject: "Physics", topic: "Electrostatics (Gauss Law)", stage: 1, lastStudied: t, nextDue: addDays(t, 1), lowEncoding: false },
+        "Biology::Reproduction": { subject: "Biology", topic: "Reproduction", stage: 1, lastStudied: d1, nextDue: t, lowEncoding: true },
         "Chemistry::Chemical Thermodynamics": { subject: "Chemistry", topic: "Chemical Thermodynamics", stage: 2, lastStudied: d3, nextDue: t, lowEncoding: false }
       };
       state.syllabus = { P01: "Completed", P02: "Revised", P11: "In Progress", C01: "Completed", C04: "Completed", B01: "Revised", B05: "In Progress", B06: "Completed" };
@@ -2417,22 +2916,20 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadLocal();
       document.getElementById("studyDate").value = todayStr();
-      document.getElementById("suppTime").value = new Date().toTimeString().slice(0, 5);
+      document.getElementById("suppTime").value = nowTimeStr();
+      document.getElementById("mealTime").value = nowTimeStr();
       document.getElementById("vaultApiKey").value = vault.apiKey || "";
       document.getElementById("vaultAiModel").value = vault.model || "gemini-3-flash-preview";
       document.getElementById("vaultAiCap").value = vault.dailyCap || 20;
       document.getElementById("vaultCapUsed").textContent = vault.capDate === todayStr() ? vault.capUsed : 0;
       document.getElementById("vaultFbConfig").value = vault.fbConfig || "";
 
-      // Populate syllabus unit dropdown in Study Portal
-      const uSel = document.getElementById("lecUnit");
-      NMC_SYLLABUS.forEach(u => {
-        const opt = document.createElement("option");
-        opt.value = u.id; opt.textContent = `${u.id}: ${u.name}`;
-        uSel.appendChild(opt);
-      });
+      // Initialize subject-filtered syllabus dropdowns for both Portal and Study Logger
+      populateFilteredUnitDropdown("lecUnit", document.getElementById("lecSubject").value, false, "-- None --");
+      populateFilteredUnitDropdown("studyUnit", document.getElementById("studySubject").value, true);
 
       renderStudyControls();
+      toggleQuestionMetricsBox();
       resetTimer();
       renderAll();
       initFirebase();
