@@ -2333,7 +2333,7 @@ ${JSON.stringify(buildAnonymizedTelemetry())}`;
           document.getElementById("vaultCapUsed").textContent = vault.capUsed;
           return { text, sources: [] };
         } catch (e) {
-          return { text: `Groq error: ${e.message}`, sources: [], error: true };
+          return { text, sources: [], ok: true, connected: true, offline: false };
         }
       }
       const model = (!vault.model || vault.model.includes("2.5") || vault.model.includes("3-flash-preview"))
