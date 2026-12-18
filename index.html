@@ -55,23 +55,22 @@
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-20 lg:pb-0">
 
   <!-- ========================================================= -->
-  <!-- PERSISTENT ACTIVE LECTURE / APP TRACKER BAR (FLOATING)    -->
+  <!-- SLEEK TRANSPARENT ACTIVE LECTURE BAR (RUNS IN BACKGROUND) -->
   <!-- ========================================================= -->
-  <div id="activeLectureBar" class="hidden fixed top-0 left-0 right-0 z-50 bg-indigo-600 text-white shadow-lg border-b border-indigo-500">
-    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-        <span id="activeLecPlatform" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/20 shrink-0">PW Live</span>
-        <span id="activeLecTitle" class="text-xs sm:text-sm font-bold truncate max-w-[180px] sm:max-w-xs">Lecture Title</span>
+  <div id="activeLectureBar" class="hidden fixed top-0 left-0 right-0 z-50 bg-slate-900/60 backdrop-blur-md text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="activeLecDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span id="activeLecPlatform" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/15 shrink-0">PW Live</span>
+        <span id="activeLecTitle" class="text-xs font-bold truncate max-w-[160px] sm:max-w-xs text-white/90">Lecture Title</span>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <span id="activeLecTimer" class="font-mono text-sm sm:text-base font-extrabold bg-indigo-900/50 px-2.5 py-1 rounded-lg tabular-nums">00:00:00</span>
-        <button id="activeLecMinus5Btn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/25 text-[11px] font-bold transition" title="Subtract 5 mins">-5m</button>
-        <button id="activeLecPlus5Btn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/25 text-[11px] font-bold transition" title="Add 5 mins">+5m</button>
-        <button id="activeLecFloatBtn" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition" title="Pop out Always-On-Top Floating Timer">📌 Float</button>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span id="activeLecTimer" class="font-mono text-sm font-extrabold bg-black/30 px-2.5 py-1 rounded-lg tabular-nums">00:00:00</span>
         <button id="activeLecPauseBtn" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">⏸ Pause</button>
-        <button id="activeLecFinishBtn" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-sm transition">✅ Finish &amp; Log</button>
-        <button id="activeLecCancelBtn" class="p-1 rounded-lg hover:bg-white/15 text-xs" title="Discard Tracking">✕</button>
+        <button id="activeLecFinishBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/90 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">⏹ Stop &amp; Log</button>
+        <button id="activeLecFloatBtn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold transition" title="Open Tiny Always-On-Top Timer">📌</button>
+        <button id="activeLecHideBtn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold transition" title="Hide bar (keeps tracking silently in background)">—</button>
+        <button id="activeLecCancelBtn" class="p-1 rounded-lg hover:bg-rose-500/30 text-xs" title="Discard Tracking">✕</button>
       </div>
     </div>
   </div>
@@ -432,7 +431,7 @@
         <section id="tab-study" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-            <!-- Built-in Pomodoro / Stopwatch Timer (Wall-Clock 24h + PiP Float + Manual Adjust) -->
+            <!-- Built-in Pomodoro / Stopwatch Timer (Wall-Clock 24h + Always-On-Top Mini PiP + Manual Alarm) -->
             <div class="lg:col-span-1 glass-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5 h-fit">
               <div class="flex items-center justify-between">
                 <h2 class="text-base font-extrabold text-slate-900 dark:text-white">⏱️ Focus Timer</h2>
@@ -447,41 +446,41 @@
 
               <div class="text-center py-5 px-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
                 <div id="timerDisplay" class="text-4xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">00:00:00</div>
-                <div id="timerSubtext" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Stopwatch • Counts up to 24h (runs in background)</div>
+                <div id="timerSubtext" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Stopwatch • Counts up to 24h in background</div>
                 <div id="timerTotalBadge" class="hidden mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[11px] font-extrabold font-mono">
-                  Total Tracked: <span id="timerTotalTracked">00:00:00</span>
+                  Total Studied: <span id="timerTotalTracked">00:00:00</span>
                 </div>
               </div>
 
-              <!-- Quick & Manual Time Adjustment -->
-              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Manual Time Adjust (up to 24h)</span>
-                  <div class="flex gap-1">
-                    <button type="button" data-tadj="-300" class="tadj-btn px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 hover:bg-rose-500/20 text-[11px] font-bold transition">-5m</button>
-                    <button type="button" data-tadj="300" class="tadj-btn px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 hover:bg-indigo-500/20 text-[11px] font-bold transition">+5m</button>
-                    <button type="button" data-tadj="900" class="tadj-btn px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 hover:bg-indigo-500/20 text-[11px] font-bold transition">+15m</button>
-                    <button type="button" data-tadj="3600" class="tadj-btn px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 hover:bg-indigo-500/20 text-[11px] font-bold transition">+1h</button>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <input type="number" id="timerManualHrs" min="0" max="24" placeholder="Hr" class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono outline-none" />
-                  <input type="number" id="timerManualMins" min="0" max="59" placeholder="Min" class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono outline-none" />
-                  <button type="button" id="timerManualAddBtn" class="flex-1 py-1.5 px-2 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-600 dark:text-indigo-300 text-[11px] font-extrabold transition">+ Add</button>
-                  <button type="button" id="timerManualSetBtn" class="py-1.5 px-2.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-[11px] font-bold transition">Set</button>
-                </div>
-              </div>
+              <!-- Auto-Float Always-On-Top Option -->
+              <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-100/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+                <span>📌 Keep Tiny Timer Always-On-Top when started</span>
+                <input type="checkbox" id="autoFloatTimerChk" class="accent-indigo-600 w-3.5 h-3.5" />
+              </label>
 
               <div class="grid grid-cols-2 gap-2">
                 <button id="timerStartPauseBtn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">▶ Start</button>
                 <button id="timerResetBtn" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">↺ Reset</button>
               </div>
-              <button id="timerFloatBtn" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm transition">
-                📌 Pop-Out Always-On-Top Timer
+
+              <button id="timerFloatBtn" class="w-full py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+                📌 Open Tiny Floating Timer
               </button>
+
               <button id="timerFillBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                ✓ Stop &amp; Fill Actual Mins
+                ⏹ Stop &amp; Fill Actual Mins
               </button>
+
+              <!-- Collapsible Manual Time Adjustment (Clean & Uncluttered) -->
+              <details class="rounded-xl bg-slate-100/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 px-3 py-2">
+                <summary class="text-[11px] font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none">✏️ Add / Edit Time Manually (up to 24h)</summary>
+                <div class="mt-2.5 flex items-center gap-1.5">
+                  <input type="number" id="timerManualHrs" min="0" max="24" placeholder="Hr" class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono outline-none" />
+                  <input type="number" id="timerManualMins" min="0" max="59" placeholder="Min" class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono outline-none" />
+                  <button type="button" id="timerManualAddBtn" class="flex-1 py-1.5 px-2 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-600 dark:text-indigo-300 text-[11px] font-extrabold transition">+ Add</button>
+                  <button type="button" id="timerManualSetBtn" class="py-1.5 px-2.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-[11px] font-bold transition">Set</button>
+                </div>
+              </details>
             </div>
 
             <!-- Study & Aimed-vs-Actual Efficiency Logger -->
@@ -1127,16 +1126,29 @@
     </div>
   </div>
 
-  <!-- In-App Floating Focus Mini-Timer (shows when switching tabs while Focus Timer is running) -->
-  <div id="inAppFloatPill" class="hidden fixed bottom-20 lg:bottom-5 left-4 z-40 bg-slate-900/95 text-white border border-indigo-500/60 shadow-2xl rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 backdrop-blur-md">
-    <span id="pillDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-    <div class="leading-tight">
-      <div id="pillLabel" class="text-[10px] font-bold text-indigo-300 uppercase tracking-wide">Focus Timer</div>
-      <div id="pillTime" class="font-mono text-sm font-extrabold tabular-nums">00:00:00</div>
+  <!-- Ultra-Compact Transparent In-App Mini Pill (Only shows if timer is running & bar is hidden or on another tab) -->
+  <div id="inAppFloatPill" class="hidden fixed bottom-20 lg:bottom-4 left-4 z-40 bg-slate-900/40 hover:bg-slate-900/85 text-white border border-white/15 shadow-lg rounded-full px-3 py-1.5 flex items-center gap-2 backdrop-blur-md opacity-70 hover:opacity-100 transition-all">
+    <span id="pillDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+    <span id="pillTime" class="font-mono text-xs font-extrabold tabular-nums">00:00:00</span>
+    <button id="pillToggleBtn" class="px-1.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-bold transition" title="Pause / Resume">⏸</button>
+    <button id="pillStopBtn" class="px-1.5 py-0.5 rounded-full bg-emerald-500/80 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold transition" title="Stop & Log">⏹</button>
+    <button id="pillPopBtn" class="px-1.5 py-0.5 rounded-full bg-white/10 hover:bg-white/25 text-[10px] font-bold transition" title="Always-On-Top Tiny Timer">📌</button>
+  </div>
+
+  <!-- Persistent Pomodoro / Deep Work Completion Alarm Modal (ONLY deactivated manually) -->
+  <div id="pomoAlarmModal" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-400 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center text-3xl animate-bounce">🔔</div>
+      <div>
+        <div id="pomoAlarmTitle" class="text-lg font-extrabold text-white">50m Deep Work Complete!</div>
+        <p id="pomoAlarmMsg" class="text-xs text-slate-300 mt-1">Total studied: 00:50:00. This alert stays active until you manually dismiss it.</p>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button id="pomoAlarmBreakBtn" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">☕ Start 10m Break</button>
+        <button id="pomoAlarmLogBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">⏹ Stop &amp; Log Session</button>
+        <button id="pomoAlarmDismissBtn" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">🔕 Deactivate Alarm</button>
+      </div>
     </div>
-    <button id="pillToggleBtn" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition" title="Pause / Resume">⏸</button>
-    <button id="pillPopBtn" class="px-2 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition" title="Pop out Always-On-Top">📌</button>
-    <button onclick="switchTab('study')" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold transition">Open</button>
   </div>
 
   <!-- Toast -->
@@ -1146,9 +1158,19 @@
   <!-- APPLICATION JAVASCRIPT                                    -->
   <!-- ========================================================= -->
   <script type="module">
-    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    // Firebase SDK modules are loaded dynamically inside initFirebase() so the web app
+    // always runs immediately even offline, locally, or on slow connections.
+    let fbMods = null;
+    async function loadFirebaseSDK() {
+      if (fbMods) return fbMods;
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+      ]);
+      fbMods = { ...appMod, ...authMod, ...fsMod };
+      return fbMods;
+    }
 
     // =========================================================
     // 1. CONSTANTS & OFFICIAL 50-UNIT NMC NEET SYLLABUS
@@ -1317,6 +1339,7 @@
     const MAX_TIMER_SEC = 24 * 3600; // 24:00:00 (86,400 seconds / 1,440 mins)
     const ACTIVE_LEC_STORAGE_KEY = "neet2027_active_lec_timer_v1";
     const FOCUS_TIMER_STORAGE_KEY = "neet2027_focus_timer_v1";
+    const DEFAULT_PAGE_TITLE = document.title;
 
     function fmtHMS(sec) {
       const s = Math.min(MAX_TIMER_SEC, Math.max(0, Math.floor(sec || 0)));
@@ -1445,11 +1468,11 @@
     async function saveState() {
       try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
       renderAll();
-      if (db && currentUser) {
+      if (db && currentUser && fbMods) {
         try {
           setSyncUI("Syncing...", "amber");
-          const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'neetBioOS', 'state');
-          await setDoc(ref, { json: JSON.stringify(state), updatedAt: new Date().toISOString() });
+          const ref = fbMods.doc(db, 'artifacts', appId, 'users', currentUser.uid, 'neetBioOS', 'state');
+          await fbMods.setDoc(ref, { json: JSON.stringify(state), updatedAt: new Date().toISOString() });
           setSyncUI("Cloud Synced", "emerald");
         } catch (e) {
           setSyncUI("Local Fallback", "amber");
@@ -1490,16 +1513,17 @@
           return;
         }
 
-        if (getApps().length > 0) {
-          await Promise.all(getApps().map(a => deleteApp(a)));
+        const sdk = await loadFirebaseSDK();
+        if (sdk.getApps().length > 0) {
+          await Promise.all(sdk.getApps().map(a => sdk.deleteApp(a)));
         }
 
-        const app = initializeApp(cfg);
-        db = getFirestore(app);
-        auth = getAuth(app);
+        const app = sdk.initializeApp(cfg);
+        db = sdk.getFirestore(app);
+        auth = sdk.getAuth(app);
         if (authBox) authBox.classList.remove("hidden");
 
-        unsubAuth = onAuthStateChanged(auth, (user) => {
+        unsubAuth = sdk.onAuthStateChanged(auth, (user) => {
           if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
           currentUser = user;
 
@@ -1512,8 +1536,8 @@
             document.getElementById("fbUserEmail").textContent = user.email || user.uid;
             setSyncUI("Connecting...", "amber");
 
-            const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'neetBioOS', 'state');
-            unsubSnapshot = onSnapshot(ref, async (snap) => {
+            const ref = sdk.doc(db, 'artifacts', appId, 'users', user.uid, 'neetBioOS', 'state');
+            unsubSnapshot = sdk.onSnapshot(ref, async (snap) => {
               showFbError("");
               if (snap.exists() && snap.data().json) {
                 const remote = JSON.parse(snap.data().json);
@@ -1522,7 +1546,7 @@
                 renderAll();
                 setSyncUI("Cloud Synced", "emerald");
               } else {
-                await setDoc(ref, { json: JSON.stringify(state), updatedAt: new Date().toISOString() });
+                await sdk.setDoc(ref, { json: JSON.stringify(state), updatedAt: new Date().toISOString() });
                 setSyncUI("Cloud Synced", "emerald");
               }
             }, (err) => {
@@ -1548,7 +1572,7 @@
       const pass = document.getElementById("fbPassword").value;
       if (!email || !pass) { showFbError("Enter both email and password."); return; }
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        await fbMods.signInWithEmailAndPassword(auth, email, pass);
         showToast("✅ Signed in! Syncing your data...");
       } catch (e) {
         showFbError(`Sign-in failed (${e.code}). Check email/password or Authorized Domains.`);
@@ -1562,7 +1586,7 @@
       const pass = document.getElementById("fbPassword").value;
       if (!email || pass.length < 6) { showFbError("Enter a valid email and a password of at least 6 characters."); return; }
       try {
-        await createUserWithEmailAndPassword(auth, email, pass);
+        await fbMods.createUserWithEmailAndPassword(auth, email, pass);
         showToast("🎉 Account created & Cloud Sync enabled!");
       } catch (e) {
         showFbError(`Account creation failed (${e.code}). If already registered, click Sign In.`);
@@ -1571,7 +1595,7 @@
 
     document.getElementById("fbSignOutBtn").addEventListener("click", async () => {
       if (!auth) return;
-      await signOut(auth);
+      await fbMods.signOut(auth);
       showToast("Signed out of Cloud Sync.");
     });
 
@@ -1634,11 +1658,10 @@
     document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
 
     // =========================================================
-    // 6. ACTIVE LECTURE & SHORTCUT AUTO-STOPWATCH BAR (WALL-CLOCK 24H)
+    // 6. ACTIVE LECTURE & SHORTCUT AUTO-STOPWATCH (WALL-CLOCK 24H BACKGROUND)
     // =========================================================
-    // Uses Date.now() wall-clock math so minimizing or full-screening PW never pauses tracking.
-    let activeLec = null; // { id, isShortcut, title, platform, subject, unit, duration, url, accumulatedMs, startedAt, paused }
-    let floatingWin = null; // Document Picture-in-Picture or compact popup window reference
+    let activeLec = null; // { id, isShortcut, title, platform, subject, unit, duration, url, accumulatedMs, startedAt, paused, barHidden }
+    let floatingWin = null; // True Always-On-Top Document Picture-in-Picture window
 
     function getActiveLecMs() {
       if (!activeLec) return 0;
@@ -1652,26 +1675,35 @@
 
     function persistActiveLec() {
       try {
-        if (activeLec) {
-          localStorage.setItem(ACTIVE_LEC_STORAGE_KEY, JSON.stringify(activeLec));
-        } else {
-          localStorage.removeItem(ACTIVE_LEC_STORAGE_KEY);
-        }
+        if (activeLec) localStorage.setItem(ACTIVE_LEC_STORAGE_KEY, JSON.stringify(activeLec));
+        else localStorage.removeItem(ACTIVE_LEC_STORAGE_KEY);
       } catch (e) {}
     }
 
     function renderActiveLecUI() {
-      if (!activeLec) return;
+      const bar = document.getElementById("activeLectureBar");
+      if (!activeLec) {
+        bar.classList.add("hidden");
+        return;
+      }
       const secs = getActiveLecSeconds();
       if (secs >= MAX_TIMER_SEC && !activeLec.paused) {
         activeLec.accumulatedMs = MAX_TIMER_SEC * 1000;
         activeLec.startedAt = null;
         activeLec.paused = true;
         persistActiveLec();
-        showToast("⏱️ 24-hour maximum reached — timer paused cleanly at 24:00:00.");
+        showToast("⏱️ 24-hour maximum reached — paused at 24:00:00.");
       }
+      if (activeLec.barHidden) bar.classList.add("hidden");
+      else bar.classList.remove("hidden");
       document.getElementById("activeLecTimer").textContent = fmtHMS(secs);
       document.getElementById("activeLecPauseBtn").textContent = activeLec.paused ? "▶ Resume" : "⏸ Pause";
+      const dot = document.getElementById("activeLecDot");
+      if (dot) {
+        dot.className = activeLec.paused
+          ? "w-2 h-2 rounded-full bg-amber-400 shrink-0"
+          : "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0";
+      }
     }
 
     function toggleActiveLecPause() {
@@ -1690,17 +1722,6 @@
       updateFloatingTimerUI();
     }
 
-    function adjustActiveLecTime(deltaSec) {
-      if (!activeLec) return;
-      const curMs = getActiveLecMs();
-      const nextMs = Math.min(MAX_TIMER_SEC * 1000, Math.max(0, curMs + deltaSec * 1000));
-      activeLec.accumulatedMs = nextMs;
-      if (!activeLec.paused) activeLec.startedAt = Date.now();
-      persistActiveLec();
-      renderActiveLecUI();
-      updateFloatingTimerUI();
-    }
-
     function restoreActiveLec() {
       try {
         const raw = localStorage.getItem(ACTIVE_LEC_STORAGE_KEY);
@@ -1710,7 +1731,6 @@
           activeLec = saved;
           document.getElementById("activeLecPlatform").textContent = activeLec.platform || "Study App";
           document.getElementById("activeLecTitle").textContent = activeLec.title;
-          document.getElementById("activeLectureBar").classList.remove("hidden");
           renderActiveLecUI();
         }
       } catch (e) {}
@@ -1730,7 +1750,7 @@
         duration: 60,
         url: sc.url
       });
-      showToast(`⏱️ Opened ${sc.name} — Background Auto-Stopwatch started! Click 📌 Float to keep on top.`);
+      showToast(`⏱️ Opened ${sc.name} — tracking silently in background!`);
     };
 
     window.launchLectureAutoTrack = function(lecId, popOut = false) {
@@ -1748,8 +1768,8 @@
       saveState();
       startActiveLectureBar(lec);
       showToast(promoted
-        ? `🚀 Launched "${lec.title}" — Background Auto-Tracking started & Syllabus set to In Progress!`
-        : `🚀 Launched "${lec.title}" — Background Auto-Tracking started!`);
+        ? `🚀 Launched "${lec.title}" — tracking in background & Syllabus set to In Progress!`
+        : `🚀 Launched "${lec.title}" — tracking silently in background!`);
     };
 
     window.watchYouTubeInside = function(lecId) {
@@ -1783,20 +1803,26 @@
         url: lec.url || "",
         accumulatedMs: 0,
         startedAt: Date.now(),
-        paused: false
+        paused: false,
+        barHidden: false
       };
       document.getElementById("activeLecPlatform").textContent = activeLec.platform;
       document.getElementById("activeLecTitle").textContent = activeLec.title;
-      document.getElementById("activeLectureBar").classList.remove("hidden");
       persistActiveLec();
       renderActiveLecUI();
       updateFloatingTimerUI();
     }
 
     document.getElementById("activeLecPauseBtn").addEventListener("click", toggleActiveLecPause);
-    document.getElementById("activeLecMinus5Btn").addEventListener("click", () => adjustActiveLecTime(-300));
-    document.getElementById("activeLecPlus5Btn").addEventListener("click", () => adjustActiveLecTime(300));
     document.getElementById("activeLecFloatBtn").addEventListener("click", () => openFloatingTimer("lecture"));
+    document.getElementById("activeLecHideBtn").addEventListener("click", () => {
+      if (!activeLec) return;
+      activeLec.barHidden = true;
+      persistActiveLec();
+      renderActiveLecUI();
+      updateInAppPill();
+      showToast("Timer minimized — still tracking accurately in background!");
+    });
 
     function finishActiveLecture() {
       if (!activeLec) return;
@@ -1838,11 +1864,11 @@
       document.getElementById("ytIframe").src = "";
       activeLec = null;
       persistActiveLec();
-      updateFloatingTimerUI();
+      closeFloatingTimer();
       saveState();
       switchTab("study");
       try { window.focus(); } catch (e) {}
-      showToast(`✅ Session finished (${fmtHMS(totalSec)} → ${mins}m)! Review chapter & save.`);
+      showToast(`✅ Session stopped (${fmtHMS(totalSec)} → ${mins}m) and filled into logger!`);
     }
 
     document.getElementById("activeLecFinishBtn").addEventListener("click", finishActiveLecture);
@@ -1942,37 +1968,46 @@
     });
 
     // =========================================================
-    // 8. STUDY TIMER (WALL-CLOCK 24H, PRESERVED ACROSS MODES, MANUAL ADJUST & ALWAYS-ON-TOP PIP)
+    // 8. FOCUS TIMER (WALL-CLOCK 24H, MODE-PRESERVING, MANUAL-DISMISS ALARM & TINY TRANSPARENT PiP)
     // =========================================================
     let focusTimer = {
       mode: "stopwatch",       // "stopwatch" | "pomo25" | "pomo50"
+      phase: "focus",          // "focus" | "break"
       running: false,
-      accumulatedMs: 0,        // Total tracked study time (preserved across mode switches, up to 24h)
-      startedAt: null,         // Wall-clock timestamp (Date.now()) when running
-      pomoTargetSec: 0,        // 1500 (25m) or 3000 (50m)
-      pomoBlockMs: 0,          // Elapsed ms within current Pomo countdown block
-      blockDone: false
+      accumulatedMs: 0,        // Total studied time (preserved across mode switches, up to 24h)
+      startedAt: null,         // Date.now() timestamp when running
+      pomoTargetSec: 0,        // 1500 (25m), 3000 (50m), 300 (5m break), 600 (10m break)
+      pomoBlockMs: 0,          // Elapsed ms within current countdown block
+      blockDone: false,
+      alarmActive: false,      // Stays TRUE until manually deactivated by user!
+      alarmTitle: "",
+      alarmMsg: ""
     };
+
+    let alarmSoundInterval = null;
+    let activeSystemNotif = null;
+    let alarmTitleFlash = false;
 
     function playChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(660, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.6);
+        const now = ctx.currentTime;
+        [660, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.45);
+        });
       } catch (e) {}
     }
 
     function persistFocusTimer() {
-      try {
-        localStorage.setItem(FOCUS_TIMER_STORAGE_KEY, JSON.stringify(focusTimer));
-      } catch (e) {}
+      try { localStorage.setItem(FOCUS_TIMER_STORAGE_KEY, JSON.stringify(focusTimer)); } catch (e) {}
     }
 
     function getFocusLiveDeltaMs() {
@@ -1982,6 +2017,7 @@
 
     function getFocusTotalMs() {
       let delta = getFocusLiveDeltaMs();
+      if (focusTimer.phase === "break") return Math.min(MAX_TIMER_SEC * 1000, Math.max(0, focusTimer.accumulatedMs));
       if (focusTimer.mode !== "stopwatch" && focusTimer.pomoTargetSec > 0) {
         const maxBlockDelta = Math.max(0, focusTimer.pomoTargetSec * 1000 - focusTimer.pomoBlockMs);
         delta = Math.min(delta, maxBlockDelta);
@@ -2000,6 +2036,112 @@
       return Math.ceil(remMs / 1000);
     }
 
+    function requestNotificationPermissionQuietly() {
+      try {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function triggerPersistentAlarm(title, msg) {
+      focusTimer.alarmActive = true;
+      focusTimer.alarmTitle = title;
+      focusTimer.alarmMsg = msg;
+      persistFocusTimer();
+
+      // 1. Repeating sound until manually deactivated
+      playChime();
+      if (alarmSoundInterval) clearInterval(alarmSoundInterval);
+      alarmSoundInterval = setInterval(() => {
+        if (!focusTimer.alarmActive) {
+          clearInterval(alarmSoundInterval);
+          alarmSoundInterval = null;
+          return;
+        }
+        playChime();
+        alarmTitleFlash = !alarmTitleFlash;
+        document.title = alarmTitleFlash ? `🔔 ${focusTimer.alarmTitle}` : DEFAULT_PAGE_TITLE;
+      }, 3500);
+
+      // 2. Persistent OS/Desktop Notification (stays above all tabs until dismissed!)
+      try {
+        if ("Notification" in window && Notification.permission === "granted") {
+          if (activeSystemNotif) activeSystemNotif.close();
+          activeSystemNotif = new Notification(title, {
+            body: msg + " Click to open & deactivate alarm.",
+            requireInteraction: true
+          });
+          activeSystemNotif.onclick = () => {
+            try { window.focus(); } catch (e) {}
+          };
+        }
+      } catch (e) {}
+
+      // 3. Persistent In-App Modal + Always-On-Top PiP Alarm Transformation
+      renderAlarmUI();
+      updateFloatingTimerUI();
+    }
+
+    function deactivatePersistentAlarm() {
+      focusTimer.alarmActive = false;
+      focusTimer.alarmTitle = "";
+      focusTimer.alarmMsg = "";
+      if (alarmSoundInterval) {
+        clearInterval(alarmSoundInterval);
+        alarmSoundInterval = null;
+      }
+      if (activeSystemNotif) {
+        try { activeSystemNotif.close(); } catch (e) {}
+        activeSystemNotif = null;
+      }
+      document.title = DEFAULT_PAGE_TITLE;
+      persistFocusTimer();
+      renderAlarmUI();
+      updateTimerDisplay();
+      updateFloatingTimerUI();
+    }
+
+    function startPomoBreakBlock() {
+      deactivatePersistentAlarm();
+      focusTimer.phase = "break";
+      focusTimer.pomoTargetSec = focusTimer.mode === "pomo50" ? 600 : 300;
+      focusTimer.pomoBlockMs = 0;
+      focusTimer.blockDone = false;
+      focusTimer.startedAt = Date.now();
+      focusTimer.running = true;
+      persistFocusTimer();
+      updateTimerDisplay();
+      updateFloatingTimerUI();
+      showToast(`☕ Started ${focusTimer.mode === "pomo50" ? "10m" : "5m"} break!`);
+    }
+
+    function renderAlarmUI() {
+      const modal = document.getElementById("pomoAlarmModal");
+      if (!modal) return;
+      if (!focusTimer.alarmActive) {
+        modal.classList.add("hidden");
+        return;
+      }
+      document.getElementById("pomoAlarmTitle").textContent = focusTimer.alarmTitle || "Focus Block Complete!";
+      document.getElementById("pomoAlarmMsg").textContent = focusTimer.alarmMsg || "Deactivate manually when ready.";
+      const breakBtn = document.getElementById("pomoAlarmBreakBtn");
+      if (focusTimer.phase === "focus" && (focusTimer.mode === "pomo25" || focusTimer.mode === "pomo50")) {
+        breakBtn.classList.remove("hidden");
+        breakBtn.textContent = focusTimer.mode === "pomo50" ? "☕ Start 10m Break" : "☕ Start 5m Break";
+      } else {
+        breakBtn.classList.add("hidden");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    document.getElementById("pomoAlarmDismissBtn").addEventListener("click", deactivatePersistentAlarm);
+    document.getElementById("pomoAlarmBreakBtn").addEventListener("click", startPomoBreakBlock);
+    document.getElementById("pomoAlarmLogBtn").addEventListener("click", () => {
+      deactivatePersistentAlarm();
+      fillFocusTimerToLogger();
+    });
+
     function updateModeButtonsUI() {
       document.querySelectorAll(".tmode-btn").forEach(x => {
         x.className = x.dataset.tmode === focusTimer.mode
@@ -2012,34 +2154,40 @@
       const totalSec = getFocusTotalSec();
 
       // Auto-finish if 24-hour cap reached
-      if (focusTimer.running && totalSec >= MAX_TIMER_SEC) {
+      if (focusTimer.running && focusTimer.phase === "focus" && totalSec >= MAX_TIMER_SEC) {
         focusTimer.accumulatedMs = MAX_TIMER_SEC * 1000;
         focusTimer.startedAt = null;
         focusTimer.running = false;
         persistFocusTimer();
-        playChime();
-        showToast("⏱️ 24-hour limit reached — Focus Timer paused at 24:00:00.");
+        triggerPersistentAlarm("⏱️ 24-Hour Limit Reached!", "Your session reached 24:00:00. Stop & log your study time.");
       }
 
-      // Auto-finish Pomodoro block cleanly at 00:00:00 (never goes negative or reverses!)
+      // Auto-finish Pomodoro / Break block cleanly at 00:00:00 with persistent manual-dismiss popup!
       if (focusTimer.running && focusTimer.mode !== "stopwatch") {
         const blockElapsedMs = focusTimer.pomoBlockMs + getFocusLiveDeltaMs();
         if (blockElapsedMs >= focusTimer.pomoTargetSec * 1000) {
-          const addedMs = Math.max(0, focusTimer.pomoTargetSec * 1000 - focusTimer.pomoBlockMs);
-          focusTimer.accumulatedMs = Math.min(MAX_TIMER_SEC * 1000, focusTimer.accumulatedMs + addedMs);
+          if (focusTimer.phase === "focus") {
+            const addedMs = Math.max(0, focusTimer.pomoTargetSec * 1000 - focusTimer.pomoBlockMs);
+            focusTimer.accumulatedMs = Math.min(MAX_TIMER_SEC * 1000, focusTimer.accumulatedMs + addedMs);
+          }
           focusTimer.pomoBlockMs = focusTimer.pomoTargetSec * 1000;
           focusTimer.startedAt = null;
           focusTimer.running = false;
           focusTimer.blockDone = true;
           persistFocusTimer();
-          playChime();
-          showToast(`🎉 ${focusTimer.mode === "pomo25" ? "25m" : "50m"} focus block completed! Total tracked: ${fmtHMS(getFocusTotalSec())}`);
+
+          if (focusTimer.phase === "break") {
+            const bMins = focusTimer.mode === "pomo50" ? "10m" : "5m";
+            triggerPersistentAlarm(`⏰ ${bMins} Break Over!`, `Ready for your next focus block? Total studied: ${fmtHMS(getFocusTotalSec())}.`);
+          } else {
+            const fMins = focusTimer.mode === "pomo50" ? "50m Deep Work" : "25m Pomodoro";
+            triggerPersistentAlarm(`🎉 ${fMins} Complete!`, `Total studied: ${fmtHMS(getFocusTotalSec())}. Deactivate manually or start your break.`);
+          }
         }
       }
 
       const freshTotalSec = getFocusTotalSec();
       const displaySec = focusTimer.mode === "stopwatch" ? freshTotalSec : getPomoRemainingSec();
-
       document.getElementById("timerDisplay").textContent = fmtHMS(displaySec);
 
       const subEl = document.getElementById("timerSubtext");
@@ -2047,28 +2195,34 @@
       const trackedEl = document.getElementById("timerTotalTracked");
 
       if (focusTimer.mode === "stopwatch") {
-        subEl.textContent = "Stopwatch • Counts up to 24h (tracks accurately in background)";
+        subEl.textContent = "Stopwatch • Counts up to 24h in background";
         badgeEl.classList.add("hidden");
       } else {
-        const lbl = focusTimer.mode === "pomo25" ? "25/5 Pomodoro" : "50/10 Deep Work";
+        const lbl = focusTimer.phase === "break"
+          ? (focusTimer.mode === "pomo50" ? "10m Break" : "5m Break")
+          : (focusTimer.mode === "pomo50" ? "50/10 Deep Work" : "25/5 Pomodoro");
         subEl.textContent = focusTimer.blockDone
-          ? `${lbl} block complete! Press Start for a new block.`
-          : `${lbl} countdown • Switching modes keeps your total time`;
+          ? `${lbl} done! Press Start for next block.`
+          : `${lbl} • Switching modes keeps total time`;
         trackedEl.textContent = fmtHMS(freshTotalSec);
         badgeEl.classList.remove("hidden");
       }
 
       const startBtn = document.getElementById("timerStartPauseBtn");
       const pillEl = document.getElementById("timerStatusPill");
-      if (focusTimer.running) {
+      if (focusTimer.alarmActive) {
+        startBtn.textContent = "🔕 Dismiss Alarm";
+        pillEl.textContent = "Alarm!";
+        pillEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-500 animate-pulse";
+      } else if (focusTimer.running) {
         startBtn.textContent = "⏸ Pause";
-        pillEl.textContent = "Focusing";
+        pillEl.textContent = focusTimer.phase === "break" ? "Break" : "Focusing";
         pillEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-500";
       } else if (focusTimer.blockDone) {
-        startBtn.textContent = "▶ Next Block";
-        pillEl.textContent = "Block Done!";
+        startBtn.textContent = "▶ Start Next";
+        pillEl.textContent = "Done!";
         pillEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-400";
-      } else if (freshTotalSec > 0) {
+      } else if (freshTotalSec > 0 || focusTimer.pomoBlockMs > 0) {
         startBtn.textContent = "▶ Resume";
         pillEl.textContent = "Paused";
         pillEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-500";
@@ -2079,26 +2233,42 @@
       }
     }
 
-    function toggleFocusTimer() {
+    function toggleFocusTimer(fromMainStartClick = false) {
+      if (focusTimer.alarmActive) {
+        deactivatePersistentAlarm();
+        return;
+      }
       if (focusTimer.running) {
         const delta = getFocusLiveDeltaMs();
-        focusTimer.accumulatedMs = getFocusTotalMs();
+        if (focusTimer.phase === "focus") {
+          focusTimer.accumulatedMs = getFocusTotalMs();
+        }
         if (focusTimer.mode !== "stopwatch") {
           focusTimer.pomoBlockMs = Math.min(focusTimer.pomoTargetSec * 1000, focusTimer.pomoBlockMs + delta);
         }
         focusTimer.startedAt = null;
         focusTimer.running = false;
       } else {
-        if (getFocusTotalSec() >= MAX_TIMER_SEC) {
-          showToast("⏱️ Already at 24:00:00 maximum. Click Reset or Fill to start a new session.");
+        if (focusTimer.phase === "focus" && getFocusTotalSec() >= MAX_TIMER_SEC) {
+          showToast("⏱️ Already at 24:00:00 max. Click Reset or Stop & Fill.");
           return;
         }
-        if (focusTimer.mode !== "stopwatch" && (focusTimer.blockDone || getPomoRemainingSec() <= 0)) {
-          focusTimer.pomoBlockMs = 0;
-          focusTimer.blockDone = false;
+        if (focusTimer.mode !== "stopwatch") {
+          requestNotificationPermissionQuietly();
+          if (focusTimer.blockDone || getPomoRemainingSec() <= 0) {
+            focusTimer.phase = "focus";
+            focusTimer.pomoTargetSec = focusTimer.mode === "pomo50" ? 3000 : 1500;
+            focusTimer.pomoBlockMs = 0;
+            focusTimer.blockDone = false;
+          }
         }
         focusTimer.startedAt = Date.now();
         focusTimer.running = true;
+
+        // If user enabled "Always-On-Top Mini Timer", open Document PiP directly on this user gesture!
+        if (fromMainStartClick && document.getElementById("autoFloatTimerChk")?.checked && (!floatingWin || floatingWin.closed)) {
+          openFloatingTimer("focus");
+        }
       }
       persistFocusTimer();
       updateTimerDisplay();
@@ -2106,7 +2276,9 @@
     }
 
     function resetTimer() {
+      deactivatePersistentAlarm();
       focusTimer.running = false;
+      focusTimer.phase = "focus";
       focusTimer.accumulatedMs = 0;
       focusTimer.startedAt = null;
       focusTimer.pomoBlockMs = 0;
@@ -2120,16 +2292,15 @@
 
     function switchFocusMode(newMode) {
       if (newMode === focusTimer.mode) return;
-      // Preserve all elapsed study time seamlessly!
+      if (focusTimer.alarmActive) deactivatePersistentAlarm();
+      // Preserve total tracked time seamlessly!
       if (focusTimer.running) {
         const delta = getFocusLiveDeltaMs();
-        focusTimer.accumulatedMs = getFocusTotalMs();
-        if (focusTimer.mode !== "stopwatch") {
-          focusTimer.pomoBlockMs = Math.min(focusTimer.pomoTargetSec * 1000, focusTimer.pomoBlockMs + delta);
-        }
+        if (focusTimer.phase === "focus") focusTimer.accumulatedMs = getFocusTotalMs();
         focusTimer.startedAt = Date.now();
       }
       focusTimer.mode = newMode;
+      focusTimer.phase = "focus";
       focusTimer.pomoTargetSec = newMode === "pomo25" ? 1500 : (newMode === "pomo50" ? 3000 : 0);
       focusTimer.pomoBlockMs = 0;
       focusTimer.blockDone = false;
@@ -2140,7 +2311,7 @@
 
       const totalSec = getFocusTotalSec();
       if (totalSec > 0) {
-        showToast(`Switched mode — tracked time (${fmtHMS(totalSec)}) preserved!`);
+        showToast(`Switched mode — studied time (${fmtHMS(totalSec)}) preserved!`);
       }
     }
 
@@ -2148,9 +2319,8 @@
       const curTotalMs = getFocusTotalMs();
       const nextTotalMs = Math.min(MAX_TIMER_SEC * 1000, Math.max(0, curTotalMs + deltaSec * 1000));
       if (focusTimer.running) {
-        const delta = getFocusLiveDeltaMs();
         if (focusTimer.mode !== "stopwatch") {
-          focusTimer.pomoBlockMs = Math.min(focusTimer.pomoTargetSec * 1000, focusTimer.pomoBlockMs + delta);
+          focusTimer.pomoBlockMs = Math.min(focusTimer.pomoTargetSec * 1000, focusTimer.pomoBlockMs + getFocusLiveDeltaMs());
         }
         focusTimer.startedAt = Date.now();
       }
@@ -2162,9 +2332,7 @@
 
     function setFocusTimeSec(targetSec) {
       const clampedMs = Math.min(MAX_TIMER_SEC * 1000, Math.max(0, Math.floor(targetSec) * 1000));
-      if (focusTimer.running) {
-        focusTimer.startedAt = Date.now();
-      }
+      if (focusTimer.running) focusTimer.startedAt = Date.now();
       focusTimer.accumulatedMs = clampedMs;
       persistFocusTimer();
       updateTimerDisplay();
@@ -2172,18 +2340,20 @@
     }
 
     function fillFocusTimerToLogger() {
-      if (focusTimer.running) toggleFocusTimer();
+      if (focusTimer.alarmActive) deactivatePersistentAlarm();
+      if (focusTimer.running) toggleFocusTimer(false);
       const totalSec = getFocusTotalSec();
       if (totalSec <= 0) {
-        showToast("⏱️ Timer is at 00:00:00 — start the timer or add time manually first.");
+        showToast("⏱️ Timer is at 00:00:00 — start the timer or add time first.");
         return;
       }
       const mins = Math.min(1440, Math.max(1, Math.round(totalSec / 60)));
       document.getElementById("studyActual").value = mins;
       syncEfficiencySlider();
+      closeFloatingTimer();
       switchTab("study");
       try { window.focus(); } catch (e) {}
-      showToast(`✓ Filled ${fmtHMS(totalSec)} (${mins}m) into Actual Completed Mins!`);
+      showToast(`✅ Stopped (${fmtHMS(totalSec)} → ${mins}m) & filled Actual Completed Mins!`);
     }
 
     function restoreFocusTimer() {
@@ -2191,31 +2361,31 @@
         const raw = localStorage.getItem(FOCUS_TIMER_STORAGE_KEY);
         if (raw) {
           const saved = JSON.parse(raw);
-          if (saved && saved.mode) {
-            focusTimer = { ...focusTimer, ...saved };
-          }
+          if (saved && saved.mode) focusTimer = { ...focusTimer, ...saved };
         }
       } catch (e) {}
+      // Default Always-On-Top auto-float checked for Pomo convenience
+      const chk = document.getElementById("autoFloatTimerChk");
+      if (chk) {
+        const pref = localStorage.getItem("neet2027_auto_float_pref");
+        chk.checked = pref !== null ? pref === "1" : true;
+        chk.addEventListener("change", () => {
+          try { localStorage.setItem("neet2027_auto_float_pref", chk.checked ? "1" : "0"); } catch (e) {}
+        });
+      }
       updateModeButtonsUI();
       updateTimerDisplay();
+      if (focusTimer.alarmActive) renderAlarmUI();
     }
 
     document.querySelectorAll(".tmode-btn").forEach(b => {
       b.addEventListener("click", () => switchFocusMode(b.dataset.tmode));
     });
 
-    document.getElementById("timerStartPauseBtn").addEventListener("click", toggleFocusTimer);
+    document.getElementById("timerStartPauseBtn").addEventListener("click", () => toggleFocusTimer(true));
     document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
     document.getElementById("timerFillBtn").addEventListener("click", fillFocusTimerToLogger);
     document.getElementById("timerFloatBtn").addEventListener("click", () => openFloatingTimer("focus"));
-
-    document.querySelectorAll(".tadj-btn").forEach(b => {
-      b.addEventListener("click", () => {
-        const delta = parseInt(b.dataset.tadj, 10) || 0;
-        adjustFocusTime(delta);
-        showToast(`Adjusted timer by ${delta > 0 ? "+" : ""}${Math.round(delta / 60)}m → Total ${fmtHMS(getFocusTotalSec())}`);
-      });
-    });
 
     document.getElementById("timerManualAddBtn").addEventListener("click", () => {
       const h = parseInt(document.getElementById("timerManualHrs").value, 10) || 0;
@@ -2239,30 +2409,47 @@
     });
 
     // =========================================================
-    // 8B. ALWAYS-ON-TOP FLOATING POP-UP TIMER (DOCUMENT PiP + FALLBACK)
+    // 8B. ULTRA-COMPACT, TRANSPARENT ALWAYS-ON-TOP FLOATING TIMER (DOCUMENT PiP)
     // =========================================================
     let floatPreferredSource = "auto"; // "lecture" | "focus" | "auto"
 
+    function closeFloatingTimer() {
+      if (floatingWin && !floatingWin.closed) {
+        try { floatingWin.close(); } catch (e) {}
+      }
+      floatingWin = null;
+    }
+
     function getFloatingTimerSnapshot() {
+      if (focusTimer.alarmActive) {
+        return {
+          kind: "alarm",
+          display: "00:00:00",
+          title: focusTimer.alarmTitle || "Time's Up!",
+          running: false,
+          hasElapsed: true,
+          isBreakOffer: focusTimer.phase === "focus" && (focusTimer.mode === "pomo25" || focusTimer.mode === "pomo50")
+        };
+      }
       const useLecture = (floatPreferredSource === "lecture" && activeLec) || (floatPreferredSource !== "focus" && activeLec);
       if (useLecture && activeLec) {
+        const secs = getActiveLecSeconds();
         return {
           kind: "lecture",
-          title: `${activeLec.platform || "Study"} • ${activeLec.title}`,
-          display: fmtHMS(getActiveLecSeconds()),
-          sub: "Background Auto-Tracker (Max 24h)",
-          running: !activeLec.paused
+          display: fmtHMS(secs),
+          title: activeLec.title,
+          running: !activeLec.paused,
+          hasElapsed: secs > 0
         };
       }
       const totalSec = getFocusTotalSec();
       const disp = focusTimer.mode === "stopwatch" ? fmtHMS(totalSec) : fmtHMS(getPomoRemainingSec());
-      const modeName = focusTimer.mode === "stopwatch" ? "Stopwatch" : (focusTimer.mode === "pomo25" ? "25/5 Pomo" : "50/10 Deep");
       return {
         kind: "focus",
-        title: `Focus Timer • ${modeName}`,
         display: disp,
-        sub: focusTimer.mode === "stopwatch" ? "Wall-Clock 24h Timer" : `Total Tracked: ${fmtHMS(totalSec)}`,
-        running: focusTimer.running
+        title: focusTimer.mode === "stopwatch" ? "Stopwatch" : (focusTimer.phase === "break" ? "Break" : (focusTimer.mode === "pomo50" ? "50/10" : "25/5")),
+        running: focusTimer.running,
+        hasElapsed: totalSec > 0 || focusTimer.pomoBlockMs > 0
       };
     }
 
@@ -2270,23 +2457,32 @@
       const pill = document.getElementById("inAppFloatPill");
       if (!pill) return;
       const onStudyTab = !document.getElementById("tab-study").classList.contains("hidden");
-      const shouldShow = (focusTimer.running || getFocusTotalSec() > 0) && !onStudyTab && !activeLec;
-      if (!shouldShow) {
+      const showForLec = activeLec && activeLec.barHidden;
+      const showForFocus = !activeLec && !onStudyTab && (focusTimer.running || getFocusTotalSec() > 0);
+      if (!showForLec && !showForFocus) {
         pill.classList.add("hidden");
         return;
       }
       pill.classList.remove("hidden");
       const snap = getFloatingTimerSnapshot();
-      document.getElementById("pillLabel").textContent = snap.title;
       document.getElementById("pillTime").textContent = snap.display;
       document.getElementById("pillToggleBtn").textContent = snap.running ? "⏸" : "▶";
       document.getElementById("pillDot").className = snap.running
-        ? "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
-        : "w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0";
+        ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"
+        : "w-2 h-2 rounded-full bg-amber-400 shrink-0";
     }
 
-    document.getElementById("pillToggleBtn").addEventListener("click", toggleFocusTimer);
-    document.getElementById("pillPopBtn").addEventListener("click", () => openFloatingTimer("focus"));
+    document.getElementById("pillToggleBtn").addEventListener("click", () => {
+      if (activeLec) toggleActiveLecPause();
+      else toggleFocusTimer(false);
+    });
+    document.getElementById("pillStopBtn").addEventListener("click", () => {
+      if (activeLec) finishActiveLecture();
+      else fillFocusTimerToLogger();
+    });
+    document.getElementById("pillPopBtn").addEventListener("click", () => {
+      openFloatingTimer(activeLec ? "lecture" : "focus");
+    });
 
     function updateFloatingTimerUI() {
       updateInAppPill();
@@ -2297,72 +2493,179 @@
       try {
         const doc = floatingWin.document;
         const snap = getFloatingTimerSnapshot();
+        const normalView = doc.getElementById("pipNormalView");
+        const alarmView = doc.getElementById("pipAlarmView");
+
+        if (snap.kind === "alarm") {
+          if (normalView) normalView.style.display = "none";
+          if (alarmView) alarmView.style.display = "flex";
+          const aTitle = doc.getElementById("pipAlarmTitle");
+          if (aTitle) aTitle.textContent = snap.title;
+          floatingWin.document.title = `🔔 ${snap.title}`;
+          return;
+        }
+
+        if (normalView) normalView.style.display = "flex";
+        if (alarmView) alarmView.style.display = "none";
+
         const tEl = doc.getElementById("pipTime");
-        const titleEl = doc.getElementById("pipTitle");
-        const subEl = doc.getElementById("pipSub");
         const dotEl = doc.getElementById("pipDot");
         const pauseBtn = doc.getElementById("pipPauseBtn");
         if (tEl) tEl.textContent = snap.display;
-        if (titleEl) titleEl.textContent = snap.title;
-        if (subEl) subEl.textContent = snap.sub;
         if (dotEl) dotEl.style.background = snap.running ? "#34d399" : "#fbbf24";
-        if (pauseBtn) pauseBtn.textContent = snap.running ? "⏸ Pause" : "▶ Start";
-        floatingWin.document.title = `${snap.display} — NEET 2027 Timer`;
+        if (pauseBtn) {
+          pauseBtn.textContent = snap.running ? "⏸ Pause" : (snap.hasElapsed ? "▶ Resume" : "▶ Start");
+        }
+        floatingWin.document.title = `${snap.display}`;
       } catch (e) {}
     }
 
     function mountFloatingTimerContent(win) {
       const doc = win.document;
-      doc.head.innerHTML = `<meta charset="UTF-8" /><title>NEET 2027 Floating Timer</title>
+      doc.head.innerHTML = `<meta charset="UTF-8" /><title>00:00:00</title>
         <style>
           * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-          body { background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px; user-select: none; overflow: hidden; }
-          .top { display: flex; align-items: center; gap: 8px; }
-          .dot { width: 9px; height: 9px; border-radius: 999px; background: #34d399; flex-shrink: 0; }
-          .title { font-size: 12px; font-weight: 700; color: #c7d2fe; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-          .clock-wrap { text-align: center; padding: 4px 0; }
-          .clock { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 38px; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: #ffffff; line-height: 1.1; }
-          .sub { font-size: 11px; color: #94a3b8; margin-top: 4px; font-weight: 600; }
-          .btns { display: flex; gap: 8px; }
-          button { border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; transition: opacity 0.15s; }
-          button:hover { opacity: 0.9; }
-          .btn-primary { flex: 1; background: #4f46e5; color: #ffffff; }
-          .btn-add { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-          .btn-stop { flex: 1; background: #10b981; color: #022c22; }
+          html, body {
+            background: rgba(15, 23, 42, 0.72);
+            color: rgba(248, 250, 252, 0.92);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            user-select: none;
+          }
+          body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            transition: opacity 0.25s ease, background 0.25s ease;
+          }
+          /* Ghost/Ultra-dim non-distracting state when mouse is not hovering */
+          body.ghost { opacity: 0.38; }
+          body.ghost:hover { opacity: 1; background: rgba(15, 23, 42, 0.94); }
+
+          #pipNormalView {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+          }
+          .row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+          }
+          .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #34d399;
+            flex-shrink: 0;
+          }
+          .clock {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+          }
+          .controls {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            opacity: 0.55;
+            transition: opacity 0.2s ease;
+          }
+          body:hover .controls { opacity: 1; }
+          button {
+            border: none;
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+          }
+          button:active { transform: scale(0.97); }
+          .btn-toggle { flex: 1; background: rgba(255,255,255,0.14); color: #f8fafc; }
+          .btn-toggle:hover { background: rgba(255,255,255,0.24); }
+          .btn-stop { flex: 1; background: rgba(16,185,129,0.85); color: #022c22; }
+          .btn-stop:hover { background: #34d399; }
+          .btn-dim { background: rgba(255,255,255,0.08); color: #cbd5e1; padding: 5px 7px; }
+          .btn-dim:hover { background: rgba(255,255,255,0.2); }
+
+          /* Persistent Always-On-Top Alarm State (Cannot be missed!) */
+          #pipAlarmView {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            height: 100%;
+            background: #7f1d1d;
+            border: 2px solid #fbbf24;
+            border-radius: 10px;
+            padding: 6px 8px;
+            opacity: 1 !important;
+          }
+          .alarm-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fef08a;
+            text-align: center;
+          }
+          .btn-dismiss { flex: 1; background: #fbbf24; color: #0f172a; font-weight: 800; }
+          .btn-log { flex: 1; background: #10b981; color: #022c22; font-weight: 800; }
         </style>`;
 
+      doc.body.className = "ghost";
       doc.body.innerHTML = `
-        <div class="top">
-          <span id="pipDot" class="dot"></span>
-          <div id="pipTitle" class="title">NEET 2027 Timer</div>
+        <div id="pipNormalView">
+          <div class="row">
+            <span id="pipDot" class="dot"></span>
+            <div id="pipTime" class="clock">00:00:00</div>
+          </div>
+          <div class="controls">
+            <button id="pipPauseBtn" class="btn-toggle">⏸ Pause</button>
+            <button id="pipStopBtn" class="btn-stop">⏹ Stop</button>
+            <button id="pipDimBtn" class="btn-dim" title="Toggle Ultra-Dim Transparency">◐</button>
+          </div>
         </div>
-        <div class="clock-wrap">
-          <div id="pipTime" class="clock">00:00:00</div>
-          <div id="pipSub" class="sub">Always-On-Top Study Timer</div>
-        </div>
-        <div class="btns">
-          <button id="pipPauseBtn" class="btn-primary">⏸ Pause</button>
-          <button id="pipPlus5Btn" class="btn-add">+5m</button>
-          <button id="pipStopBtn" class="btn-stop">✅ Stop &amp; Log</button>
+        <div id="pipAlarmView">
+          <div id="pipAlarmTitle" class="alarm-title">🔔 Time's Up!</div>
+          <div class="row">
+            <button id="pipDismissBtn" class="btn-dismiss">🔕 Dismiss</button>
+            <button id="pipAlarmLogBtn" class="btn-log">⏹ Log</button>
+          </div>
         </div>
       `;
 
       doc.getElementById("pipPauseBtn").addEventListener("click", () => {
         const snap = getFloatingTimerSnapshot();
         if (snap.kind === "lecture") toggleActiveLecPause();
-        else toggleFocusTimer();
-      });
-
-      doc.getElementById("pipPlus5Btn").addEventListener("click", () => {
-        const snap = getFloatingTimerSnapshot();
-        if (snap.kind === "lecture") adjustActiveLecTime(300);
-        else adjustFocusTime(300);
+        else toggleFocusTimer(false);
       });
 
       doc.getElementById("pipStopBtn").addEventListener("click", () => {
         const snap = getFloatingTimerSnapshot();
         if (snap.kind === "lecture") finishActiveLecture();
         else fillFocusTimerToLogger();
+      });
+
+      doc.getElementById("pipDimBtn").addEventListener("click", () => {
+        doc.body.classList.toggle("ghost");
+      });
+
+      doc.getElementById("pipDismissBtn").addEventListener("click", deactivatePersistentAlarm);
+      doc.getElementById("pipAlarmLogBtn").addEventListener("click", () => {
+        deactivatePersistentAlarm();
+        fillFocusTimerToLogger();
       });
 
       win.addEventListener("pagehide", () => { floatingWin = null; });
@@ -2372,9 +2675,8 @@
     async function openFloatingTimer(preferred = "auto") {
       floatPreferredSource = preferred;
 
-      // If Focus Timer hasn't started yet and no active lecture is running, start it automatically
-      if (preferred === "focus" && !focusTimer.running && getFocusTotalSec() === 0) {
-        toggleFocusTimer();
+      if (preferred === "focus" && !focusTimer.running && getFocusTotalSec() === 0 && !focusTimer.alarmActive) {
+        toggleFocusTimer(false);
       }
 
       if (floatingWin && !floatingWin.closed) {
@@ -2383,36 +2685,35 @@
         return;
       }
 
-      // 1. Primary: Chrome/Edge Always-On-Top Document Picture-in-Picture API
+      // 1. Primary: Chrome/Edge True Always-On-Top Document Picture-in-Picture API (never hides behind tabs!)
       if ("documentPictureInPicture" in window) {
         try {
           floatingWin = await window.documentPictureInPicture.requestWindow({
-            width: 330,
-            height: 190
+            width: 215,
+            height: 86
           });
           mountFloatingTimerContent(floatingWin);
-          showToast("📌 Always-On-Top Floating Timer opened! It will stay over PW Live until you stop it.");
           return;
         } catch (err) {
           // Fall through to compact popup fallback
         }
       }
 
-      // 2. Fallback: Compact Pop-Out Mini Window (for browsers without Document PiP)
+      // 2. Fallback for browsers without Document PiP
       try {
-        const pop = window.open("", "NEET2027FloatingTimer", "width=340,height=200,menubar=no,toolbar=no,location=no,status=no,resizable=yes");
+        const pop = window.open("", "NEET2027FloatingTimer", "width=225,height=98,menubar=no,toolbar=no,location=no,status=no,resizable=yes");
         if (pop) {
           floatingWin = pop;
           mountFloatingTimerContent(floatingWin);
-          showToast("📌 Floating Timer pop-out opened! (Use Chrome/Edge on laptop for true Always-On-Top PiP.)");
+          showToast("📌 Mini timer opened! Use Chrome or Edge on desktop for true Always-On-Top over other tabs.");
           return;
         }
       } catch (err) {}
 
-      showToast("⚠️ Pop-up blocked by browser. Allow pop-ups or use Chrome/Edge desktop for Always-On-Top PiP.");
+      showToast("⚠️ Pop-up blocked. Allow pop-ups or use Chrome/Edge desktop for Always-On-Top timer.");
     }
 
-    // Master wall-clock UI heartbeat (250ms) + instant resync when returning from full-screen PW
+    // Master wall-clock UI heartbeat (250ms) + instant resync on tab return
     function syncAllTimersNow() {
       if (activeLec) renderActiveLecUI();
       updateTimerDisplay();
@@ -3470,9 +3771,9 @@ ${JSON.stringify(buildAnonymizedTelemetry())}`;
     });
 
     // =========================================================
-    // 13. INIT ON LOAD
+    // 13. INIT ON LOAD (SAFE AGAINST MODULE LOAD TIMING)
     // =========================================================
-    window.addEventListener("DOMContentLoaded", () => {
+    function initApp() {
       loadLocal();
       document.getElementById("studyDate").value = todayStr();
       document.getElementById("suppTime").value = nowTimeStr();
@@ -3494,7 +3795,13 @@ ${JSON.stringify(buildAnonymizedTelemetry())}`;
       renderAll();
       syncAllTimersNow();
       initFirebase();
-    });
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
